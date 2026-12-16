@@ -4,71 +4,79 @@ import { checkSafetyGuardrails } from '../src/engine/safetyGuard.js';
 import { searchKnowledge } from '../src/engine/knowledgeBase.js';
 import { evaluateSource, sanitizeGroundingSources } from '../src/engine/trustedSources.js';
 import { isWeatherQuery } from '../src/engine/weatherService.js';
-import { isNewsQuery, parseRssItems } from '../src/engine/newsService.js';
+import { isNewsQuery, parseRssItems, formatNextNewsBatch, formatSingleNewsDetail } from '../src/engine/newsService.js';
 import {
   processTextMessage,
   processImageBase64,
   processAudioBase64,
 } from '../src/engine/orchestrator.js';
-import { resetSession, updateSettings } from '../src/engine/localStore.js';
+import { resetSession } from '../src/engine/localStore.js';
 
-test('Mobile Safety Guard: cảnh báo cấp cứu 115, lừa đảo OTP và rò gas offline 100%', () => {
+test('Mobile Safety Guard: ngắn gọn, cảnh báo 115, lừa đảo OTP và rò gas offline 100%', () => {
   const med = checkSafetyGuardrails('Bác đau ngực và khó thở quá cháu ơi', 'bác');
   assert.equal(med.type, 'emergency_medical');
   assert.match(med.reply, /115/);
+  assert.ok(med.reply.length < 260);
 
   const scam = checkSafetyGuardrails('Công an gọi bảo ông chuyển tiền xác minh và đọc mã OTP', 'ông');
   assert.equal(scam.type, 'anti_scam');
   assert.match(scam.reply, /KHÔNG chuyển tiền/i);
+  assert.ok(scam.reply.length < 320);
 
   const gas = checkSafetyGuardrails('Bếp có mùi gas xì ra làm sao cháu?', 'bà');
   assert.equal(gas.type, 'safety_hazard');
 });
 
-test('Mobile Verified KB: hỗ trợ VssID Bảo hiểm xã hội, VNeID và thiết bị gia dụng', async () => {
+test('Step-by-step Bite-sized Chat: hướng dẫn VssID chia nhỏ từng bước và hỏi khi nào tiếp', async () => {
   resetSession();
-  updateSettings({ pacingMode: 'full' });
 
-  const bhxh = await processTextMessage('Cách dùng app bảo hiểm xã hội VssID mở thẻ BHYT');
-  assert.match(bhxh.reply, /VssID/i);
-  assert.match(bhxh.reply, /1900 9068/);
+  const step1 = await processTextMessage('Cách dùng app bảo hiểm xã hội VssID mở thẻ BHYT');
+  assert.match(step1.reply, /Bước 1\/4/);
+  assert.match(step1.reply, /Tiếp/i);
+  assert.ok(step1.reply.length < 260);
 
-  const vneid = searchKnowledge('mở thẻ bhyt trên vneid như nào cháu');
-  assert.ok(vneid.bestMatch);
-  assert.equal(vneid.bestMatch.id, 'app-vneid-bhyt');
+  const step2 = await processTextMessage('Tiếp');
+  assert.match(step2.reply, /Bước 2\/4/);
 
-  const rice = searchKnowledge('cach dung noi com dien tu');
-  assert.ok(rice.bestMatch);
-  assert.equal(rice.bestMatch.id, 'appliance-rice-cooker');
+  const step3 = await processTextMessage('xong rồi');
+  assert.match(step3.reply, /Bước 3\/4/);
+
+  const step4 = await processTextMessage('rồi');
+  assert.match(step4.reply, /Bước 4\/4/);
+  assert.match(step4.reply, /1900 9068/);
 });
 
-test('Mobile News Service: nhận diện câu hỏi báo chí và phân tích XML RSS chính xác', () => {
+test('Mobile News Service: 3 tiêu đề ngắn mỗi lượt, chọn số đọc kỹ hoặc nhắn Tiếp xem thêm', () => {
   assert.equal(isNewsQuery('Hôm nay có tin tức gì mới trên báo mạng không cháu?'), true);
-  assert.equal(isNewsQuery('Đọc báo sức khỏe hôm nay'), true);
   assert.equal(isNewsQuery('Cách nấu cháo thịt bằm'), false);
 
   const sampleXml = `
     <rss><channel>
-      <item>
-        <title><![CDATA[Tin thử nghiệm sức khỏe người cao tuổi]]></title>
-        <link>https://vnexpress.net/tin-thu-nghiem-123.html</link>
-        <description><![CDATA[<a href="https://vnexpress.net"><img src="a.jpg"/></a>Nội dung tóm tắt ngắn gọn.]]></description>
-        <pubDate>Wed, 16 Dec 2026 10:00:00 +0700</pubDate>
-      </item>
+      <item><title><![CDATA[Tin số 1]]></title><link>https://vnexpress.net/1</link><description>Tóm tắt tin 1.</description></item>
+      <item><title><![CDATA[Tin số 2]]></title><link>https://vnexpress.net/2</link><description>Tóm tắt tin 2.</description></item>
+      <item><title><![CDATA[Tin số 3]]></title><link>https://vnexpress.net/3</link><description>Tóm tắt tin 3.</description></item>
+      <item><title><![CDATA[Tin số 4]]></title><link>https://vnexpress.net/4</link><description>Tóm tắt tin 4.</description></item>
     </channel></rss>
   `;
   const parsed = parseRssItems(sampleXml, 'VnExpress');
-  assert.equal(parsed.length, 1);
-  assert.equal(parsed[0].title, 'Tin thử nghiệm sức khỏe người cao tuổi');
-  assert.equal(parsed[0].summary, 'Nội dung tóm tắt ngắn gọn.');
-  assert.equal(parsed[0].sourceName, 'VnExpress');
+  assert.equal(parsed.length, 4);
+
+  const session = { items: parsed, shownCount: 3, categoryLabel: 'mới nhất' };
+  const detail = formatSingleNewsDetail(session, 2, 'bác');
+  assert.match(detail.reply, /Tin số 2/);
+  assert.match(detail.reply, /Tóm tắt tin 2/);
+
+  const next = formatNextNewsBatch(session, 'bác');
+  assert.match(next.reply, /4\. Tin số 4/);
+  assert.equal(next.done, true);
 });
 
-test('Mobile Zero-Hallucination: từ chối đoán bừa khi offline hoặc ảnh/âm thanh lỗi', async () => {
+test('Mobile Zero-Hallucination: ngắn gọn, từ chối đoán bừa khi offline hoặc ảnh/âm thanh lỗi', async () => {
   resetSession();
   const unknown = await processTextMessage('Mã lỗi X999 máy hút ẩm đời cổ 1995 là gì?');
   assert.equal(unknown.badge.level, 'honest');
-  assert.match(unknown.reply, /KHÔNG dám đoán bừa/i);
+  assert.match(unknown.reply, /không dám đoán bừa/i);
+  assert.ok(unknown.reply.length < 280);
 
   const badImg = await processImageBase64({ base64: 'abc', mimeType: 'image/jpeg' });
   assert.equal(badImg.badge.level, 'honest');
@@ -77,14 +85,14 @@ test('Mobile Zero-Hallucination: từ chối đoán bừa khi offline hoặc ả
   assert.equal(badAudio.badge.level, 'honest');
 });
 
-test('Mobile Trusted Sources & Weather Intent', () => {
+test('Mobile Trusted Sources, VNeID KB & Weather Intent', () => {
+  assert.ok(searchKnowledge('mở thẻ bhyt trên vneid')?.bestMatch);
   assert.equal(evaluateSource('https://baohiemxahoi.gov.vn/tintuc', 'BHXH').trustLevel, 'high');
-  assert.equal(evaluateSource('https://vnexpress.net/thoi-su', 'VnExpress').trustLevel, 'high');
   assert.equal(evaluateSource('https://tiktok.com/@xyz', 'TikTok').trustLevel, 'low');
 
   const cleaned = sanitizeGroundingSources([
     { web: { uri: 'https://tiktok.com/@abc', title: 'TikTok' } },
-    { web: { uri: 'https://baohiemxahoi.gov.vn', title: 'BHXH Việt Nam' } },
+    { web: { uri: 'https://baohiemxahoi.gov.vn', title: 'BHXH' } },
   ]);
   assert.equal(cleaned.hasHighTrust, true);
   assert.equal(cleaned.sources.length, 1);

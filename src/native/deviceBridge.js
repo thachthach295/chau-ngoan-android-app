@@ -17,8 +17,9 @@ export function isNativeAndroid() {
 export function cleanTextForSpeech(raw = '') {
   return String(raw)
     .replace(/https?:\/\/\S+/g, '')
+    .replace(/\*\*/g, '')
     .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')
-    .replace(/[•👉⚠️🛑📘🌤️💚💡🎙️📷🎉]/g, ' ')
+    .replace(/[•👉⚠️🛑📘🌤️💚💡🎙️📷🎉✅📰]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }

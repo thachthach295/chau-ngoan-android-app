@@ -156,6 +156,19 @@ function removeTyping() {
   if (el) el.remove();
 }
 
+function renderFormattedText(container, rawText = '') {
+  const parts = String(rawText).split(/(\*\*[^*]+\*\*)/g);
+  parts.forEach((part) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      const strong = document.createElement('strong');
+      strong.textContent = part.slice(2, -2);
+      container.appendChild(strong);
+    } else if (part) {
+      container.appendChild(document.createTextNode(part));
+    }
+  });
+}
+
 function addBotBubble(data) {
   removeTyping();
   const row = document.createElement('div');
@@ -165,7 +178,7 @@ function addBotBubble(data) {
   bubble.className = 'msg-bubble';
 
   const textEl = document.createElement('div');
-  textEl.textContent = data.reply || '';
+  renderFormattedText(textEl, data.reply || '');
   bubble.appendChild(textEl);
 
   // Chỉ hiển thị nguồn báo chí / cơ quan uy tín thật gọn gàng ở cuối tin nhắn

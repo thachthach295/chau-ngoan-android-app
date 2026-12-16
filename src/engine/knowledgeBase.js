@@ -165,20 +165,19 @@ export function formatKnowledgeStepByStep(entry, stepIndex = 0, honorific = 'bá
 
   const lines = [];
   if (isFirst) {
-    lines.push(`📘 ${entry.title}`);
-    lines.push(`Cháu chỉ thật chậm từng bước một (gồm ${total} bước nhỏ) để bác làm cho thoải mái nhé:`);
+    lines.push(`**${entry.title}** (${total} bước ngắn):`);
     lines.push('');
   }
 
-  lines.push(`👉 Bước ${safeIndex + 1}/${total}:`);
-  lines.push(entry.steps[safeIndex]);
+  lines.push(`👉 **Bước ${safeIndex + 1}/${total}:** ${entry.steps[safeIndex]}`);
 
   if (isLast) {
-    lines.push('', '🎉 Vậy là xong rồi ạ!');
-    if (entry.importantNote) lines.push('', `💡 Lưu ý nhỏ cho bác: ${entry.importantNote}`);
-    lines.push('', 'Nếu có chỗ nào chưa rõ bác cứ bấm nút Nói hoặc Chụp ảnh gửi cháu xem nhé!');
+    lines.push('', '✅ Xong rồi ạ!');
+    if (entry.importantNote) {
+      lines.push(`💡 ${entry.importantNote}`);
+    }
   } else {
-    lines.push('', 'Bác làm từ từ bước này. Làm xong bác bấm nút "Xong rồi, bước tiếp theo" ở bên dưới nhé!');
+    lines.push('', 'Bác làm xong chưa ạ? Xong thì nhắn **"Tiếp"** để cháu chỉ bước tiếp theo nhé!');
   }
 
   return {
@@ -186,22 +185,18 @@ export function formatKnowledgeStepByStep(entry, stepIndex = 0, honorific = 'bá
     isLast,
     totalSteps: total,
     currentStep: safeIndex + 1,
-    quickReplies: isLast ? ['Xem lại từ Bước 1', 'Hỏi chuyện khác'] : ['Xong rồi, bước tiếp theo', 'Xem hết các bước', 'Dừng hướng dẫn này'],
   };
 }
 
 export function formatKnowledgeFull(entry, honorific = 'bác') {
-  const lines = [`📘 ${entry.title}`, '', 'Cháu hướng dẫn bác chi tiết từng bước ạ:', ''];
+  const lines = [`**${entry.title}:**`, ''];
   entry.steps.forEach((step, idx) => {
-    lines.push(`• Bước ${idx + 1}: ${step}`, '');
+    lines.push(`${idx + 1}. ${step}`);
   });
   if (entry.importantNote) {
-    lines.push(`💡 Lưu ý cho bác: ${entry.importantNote}`, '');
+    lines.push('', `💡 ${entry.importantNote}`);
   }
-  lines.push('Nếu trên máy nhà bác nhìn hơi khác, bác bấm nút Chụp ảnh gửi lên để cháu chỉ tận tay nhé!');
-
   return {
     reply: applyHonorific(lines.join('\n'), honorific),
-    quickReplies: ['Chỉ lại từng bước một', 'Hỏi chuyện khác'],
   };
 }

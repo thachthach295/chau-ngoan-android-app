@@ -1,12 +1,13 @@
-const SETTINGS_KEY = 'chau_ngoan_settings_v1';
-const SESSION_KEY = 'chau_ngoan_session_v1';
+const SETTINGS_KEY = 'chau_ngoan_settings_v2';
+const LEGACY_SETTINGS_KEY = 'chau_ngoan_settings_v1';
+const SESSION_KEY = 'chau_ngoan_session_v2';
 const AUDIT_KEY = 'chau_ngoan_audit_v1';
 
 const DEFAULT_SETTINGS = {
   geminiApiKey: (typeof import.meta !== 'undefined' && import.meta.env?.VITE_GEMINI_API_KEY) || '',
   geminiModel: 'gemini-2.5-flash',
   honorific: 'bác',
-  pacingMode: 'full',
+  pacingMode: 'step_by_step',
   fontSize: 'large',
   autoTts: false,
   micMode: 'auto',
@@ -15,6 +16,8 @@ const DEFAULT_SETTINGS = {
 const DEFAULT_SESSION = {
   defaultLocation: null,
   activeTutorial: null,
+  activeNews: null,
+  activeWeatherTomorrow: null,
   history: [],
 };
 
@@ -27,15 +30,29 @@ function getBrowserStorage() {
       return globalThis.localStorage;
     }
   } catch {
-    // Node.js or restricted WebView without localStorage
+    // fallback in-memory
   }
   return null;
 }
 
-function readJson(key, fallback) {
+function readRaw(key) {
+  const store = getBrowserStorage();
+  return store ? store.getItem(key) : memoryStore.get(key);
+}
+
+function writeRaw(key, val) {
+  memoryStore.set(key, val);
   try {
     const store = getBrowserStorage();
-    const raw = store ? store.getItem(key) : memoryStore.get(key);
+    if (store) store.setItem(key, val);
+  } catch {
+    // ignore quota errors
+  }
+}
+
+function readJson(key, fallback) {
+  try {
+    const raw = readRaw(key);
     return raw ? { ...fallback, ...JSON.parse(raw) } : structuredClone(fallback);
   } catch {
     return structuredClone(fallback);
@@ -44,32 +61,44 @@ function readJson(key, fallback) {
 
 function readList(key) {
   try {
-    const store = getBrowserStorage();
-    const raw = store ? store.getItem(key) : memoryStore.get(key);
+    const raw = readRaw(key);
     return raw ? JSON.parse(raw) : [];
   } catch {
     return [];
   }
 }
 
-function writeJson(key, value) {
-  const serialized = JSON.stringify(value);
-  memoryStore.set(key, serialized);
-  try {
-    const store = getBrowserStorage();
-    if (store) store.setItem(key, serialized);
-  } catch {
-    // ignore storage errors
-  }
-}
-
 export function getSettings() {
-  return readJson(SETTINGS_KEY, DEFAULT_SETTINGS);
+  const rawV2 = readRaw(SETTINGS_KEY);
+  if (rawV2) {
+    return readJson(SETTINGS_KEY, DEFAULT_SETTINGS);
+  }
+  // Giữ lại Gemini API Key / cỡ chữ / xưng hô cũ nhưng luôn bật mặc định chia từng bước nhỏ
+  const legacyRaw = readRaw(LEGACY_SETTINGS_KEY);
+  if (legacyRaw) {
+    try {
+      const old = JSON.parse(legacyRaw);
+      const migrated = {
+        ...DEFAULT_SETTINGS,
+        geminiApiKey: old.geminiApiKey || DEFAULT_SETTINGS.geminiApiKey,
+        honorific: old.honorific || DEFAULT_SETTINGS.honorific,
+        fontSize: old.fontSize || DEFAULT_SETTINGS.fontSize,
+        autoTts: Boolean(old.autoTts),
+        micMode: old.micMode || DEFAULT_SETTINGS.micMode,
+        pacingMode: 'step_by_step',
+      };
+      writeRaw(SETTINGS_KEY, JSON.stringify(migrated));
+      return migrated;
+    } catch {
+      // ignore
+    }
+  }
+  return structuredClone(DEFAULT_SETTINGS);
 }
 
 export function updateSettings(patch = {}) {
   const next = { ...getSettings(), ...patch };
-  writeJson(SETTINGS_KEY, next);
+  writeRaw(SETTINGS_KEY, JSON.stringify(next));
   return next;
 }
 
@@ -79,7 +108,7 @@ export function getSession() {
 
 export function updateSession(patch = {}) {
   const next = { ...getSession(), ...patch };
-  writeJson(SESSION_KEY, next);
+  writeRaw(SESSION_KEY, JSON.stringify(next));
   return next;
 }
 
@@ -88,7 +117,7 @@ export function appendHistory(role, text, inputType = 'text') {
   const history = Array.isArray(session.history) ? [...session.history] : [];
   history.push({
     role,
-    text: String(text || '').slice(0, 1500),
+    text: String(text || '').slice(0, 1200),
     inputType,
     timestamp: new Date().toISOString(),
   });
@@ -100,6 +129,8 @@ export function resetSession() {
   updateSession({
     defaultLocation: current.defaultLocation,
     activeTutorial: null,
+    activeNews: null,
+    activeWeatherTomorrow: null,
     history: [],
   });
 }
@@ -111,7 +142,7 @@ export function recordAuditLog(entry) {
     timestamp: new Date().toISOString(),
     ...entry,
   });
-  writeJson(AUDIT_KEY, logs.slice(0, 150));
+  writeRaw(AUDIT_KEY, JSON.stringify(logs.slice(0, 150)));
 }
 
 export function getAuditLogs(limit = 50) {

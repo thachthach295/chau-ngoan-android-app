@@ -229,34 +229,88 @@ export async function handleNewsQuery(userText = '', honorific = 'bác', { hasGe
     }
   }
 
-  const topItems = selected.slice(0, 5);
+  const batch = selected.slice(0, 3);
   const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+  const hasMore = selected.length > 3;
 
-  const lines = [
-    `📰 Điểm tin ${category.label} cập nhật lúc ${nowStr}:`,
-    '',
-  ];
-
-  topItems.forEach((item, idx) => {
-    lines.push(`${idx + 1}. ${item.title}`);
-    if (item.summary) {
-      lines.push(`   ${item.summary}`);
-    }
-    const meta = item.timeLabel ? `${item.sourceName} • ${item.timeLabel}` : item.sourceName;
-    lines.push(`   (${meta})`);
-    lines.push('');
+  const lines = [`📰 **Tin ${category.label} (${nowStr}):**`, ''];
+  batch.forEach((item, idx) => {
+    lines.push(`${idx + 1}. ${item.title} (${item.sourceName})`);
   });
 
-  lines.push('Bác bấm vào đường link báo gốc bên dưới để xem đầy đủ bài viết, hoặc hỏi cháu chi tiết hơn về tin nào bác quan tâm nhé!');
+  lines.push('');
+  if (hasMore) {
+    lines.push('Bác muốn nghe kỹ tin số **1, 2, 3** hay nhắn **"Tiếp"** để xem thêm tin nữa ạ?');
+  } else {
+    lines.push('Bác muốn nghe kỹ tin số mấy thì nhắn số cho cháu nhé!');
+  }
 
   return {
-    reply: applyHonorific(lines.join('\n').trim(), honorific),
-    badge: { level: 'live', label: 'Tin báo mạng cập nhật trực tiếp' },
-    sources: topItems.map((item) => ({
+    reply: applyHonorific(lines.join('\n'), honorific),
+    newsSession: {
+      items: selected.slice(0, 12),
+      shownCount: batch.length,
+      categoryLabel: category.label,
+    },
+    badge: { level: 'live', label: 'Báo mạng trực tiếp' },
+    sources: batch.map((item) => ({
       title: `${item.sourceName}: ${item.title}`,
       url: item.link,
       trustLevel: 'high',
-      trustLabel: 'Báo chính thống',
     })),
+  };
+}
+
+export function formatNextNewsBatch(newsSession, honorific = 'bác') {
+  const start = newsSession.shownCount || 0;
+  const items = newsSession.items || [];
+  const batch = items.slice(start, start + 3);
+  if (batch.length === 0) {
+    return {
+      reply: applyHonorific('Cháu đã điểm hết các tin mới nhất rồi ạ. Bác muốn đọc kỹ tin số mấy cứ nhắn cháu nhé!', honorific),
+      done: true,
+      sources: [],
+    };
+  }
+
+  const lines = ['📰 **Tin tiếp theo:**', ''];
+  batch.forEach((item, i) => {
+    lines.push(`${start + i + 1}. ${item.title} (${item.sourceName})`);
+  });
+
+  const nextShown = start + batch.length;
+  lines.push('');
+  lines.push(
+    nextShown < items.length
+      ? 'Bác muốn nghe kỹ tin số mấy, hay nhắn **"Tiếp"** để xem thêm ạ?'
+      : 'Hết tin mới rồi ạ. Bác muốn xem kỹ tin số mấy cứ nhắn số cho cháu nhé!'
+  );
+
+  return {
+    reply: applyHonorific(lines.join('\n'), honorific),
+    nextShownCount: nextShown,
+    done: nextShown >= items.length,
+    sources: batch.map((item) => ({
+      title: `${item.sourceName}: ${item.title}`,
+      url: item.link,
+      trustLevel: 'high',
+    })),
+  };
+}
+
+export function formatSingleNewsDetail(newsSession, numberOneBased, honorific = 'bác') {
+  const item = (newsSession.items || [])[numberOneBased - 1];
+  if (!item) return null;
+
+  const lines = [
+    `📰 **${item.title}**`,
+    item.summary ? `\n${item.summary}` : '',
+    `\n(${item.sourceName}${item.timeLabel ? ` • ${item.timeLabel}` : ''})`,
+    '\nBác bấm đường link bên dưới nếu muốn đọc cả bài báo, hoặc nhắn **"Tiếp"** xem tin khác nhé!',
+  ].filter(Boolean);
+
+  return {
+    reply: applyHonorific(lines.join('\n'), honorific),
+    sources: [{ title: `Đọc bài gốc trên ${item.sourceName}`, url: item.link, trustLevel: 'high' }],
   };
 }

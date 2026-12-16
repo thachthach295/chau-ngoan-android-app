@@ -1,7 +1,12 @@
 import { normalizeText, applyHonorific, capitalizeHonorific } from '../utils/vietnamese.js';
 import { checkSafetyGuardrails } from './safetyGuard.js';
 import { isWeatherQuery, handleWeatherQuery } from './weatherService.js';
-import { isNewsQuery, handleNewsQuery } from './newsService.js';
+import {
+  isNewsQuery,
+  handleNewsQuery,
+  formatNextNewsBatch,
+  formatSingleNewsDetail,
+} from './newsService.js';
 import {
   searchKnowledge,
   getKnowledgeById,
@@ -23,23 +28,28 @@ const GREETING_PATTERNS = [
   /^(chau )?(giup duoc gi|lam duoc gi|co the giup gi)/,
 ];
 
-const NEXT_STEP_PATTERNS = [
-  /^(xong|xong roi|roi|duoc roi|ok|tiep|tiep di|tiep theo|buoc tiep theo|xong roi buoc tiep theo|lam xong roi)$/,
+const CONTINUE_PATTERNS = [
+  /^(xong|xong roi|roi|duoc|duoc roi|ok|oke|u|uh|vang|da|co|tiep|tiep di|tiep theo|buoc tiep theo|lam xong|lam xong roi|da xong|xem them|them|them nua)$/,
   /\bbuoc tiep theo\b/,
   /\btiep di chau\b/,
+  /\bxem them tin\b/,
 ];
 
-const SHOW_ALL_STEPS_PATTERNS = [/\bxem het\b/, /\bdoc het\b/, /\btoan bo cac buoc\b/];
-const WANT_STEP_BY_STEP_PATTERNS = [/\btung buoc mot\b/, /\bchi cham tung buoc\b/];
-const RESTART_STEPS_PATTERNS = [/\bxem lai tu buoc 1\b/, /\blai tu dau\b/, /\bchi lai tung buoc\b/];
-const REPEAT_STEP_PATTERNS = [/\blap lai\b/, /\bchua hieu\b/, /\bchua thay\b/, /\bnoi ro hon\b/];
-const STOP_TUTORIAL_PATTERNS = [/\bdung huong dan\b/, /\bthoi khong xem nua\b/, /\bthoat huong dan\b/];
+const TOMORROW_PATTERNS = [
+  /^(co|u|uh|vang|ok|xem|ngay mai|thoi tiet ngay mai|xem ngay mai|co chu|xem luon)$/,
+  /\bngay mai\b/,
+];
+
+const SHOW_ALL_STEPS_PATTERNS = [/\bxem het\b/, /\bdoc het\b/, /\btoan bo\b/];
+const RESTART_STEPS_PATTERNS = [/\bxem lai\b/, /\blai tu dau\b/, /\bbuoc 1\b/];
+const REPEAT_STEP_PATTERNS = [/\blap lai\b/, /\bchua hieu\b/, /\bchua thay\b/, /\bnoi ro hon\b/, /\bkhong thay\b/];
+const STOP_PATTERNS = [/\bdung\b/, /\bthoi\b/, /\bkhong can\b/, /\bkhong xem\b/];
 
 export function buildWelcomeResponse(honorific = 'bác') {
   const upper = capitalizeHonorific(honorific);
   return {
     reply: applyHonorific(
-      `Dạ cháu chào ${honorific}! ${upper} cần hỏi chuyện gì về điện thoại, ứng dụng (Zalo, VssID bảo hiểm xã hội, VNeID...), đồ điện tử trong nhà, thời tiết, món ăn hay tin tức báo chí hôm nay, bác cứ nhắn tin, bấm nút micro nói hoặc gửi ảnh cho cháu nhé!`,
+      `Dạ cháu chào ${honorific}! ${upper} cần hỏi gì cứ nhắn tin, bấm nút micro nói hoặc gửi ảnh cho cháu nhé.`,
       honorific
     ),
     badge: { level: 'verified', label: 'Cháu Ngoan' },
@@ -55,45 +65,41 @@ function buildTextSystemInstruction(honorific) {
     year: 'numeric',
   });
   return [
-    `Bạn là "Cháu Ngoan", trợ lý chat thân thiện, kiên nhẫn dành riêng cho NGƯỜI CAO TUỔI Việt Nam. Hôm nay là ${today}.`,
-    `Luôn xưng "cháu" và gọi người dùng là "${honorific}" (lễ phép, ấm áp, chậm rãi, không nóng vội).`,
+    `Bạn là "Cháu Ngoan", trợ lý chat cho NGƯỜI CAO TUỔI Việt Nam. Hôm nay là ${today}.`,
+    `Xưng "cháu", gọi "${honorific}".`,
     '',
-    'NGUYÊN TẮC TỐI THƯỢNG — TUYỆT ĐỐI KHÔNG BỊA ĐẶT:',
-    '1. Người cao tuổi sẽ tin thật và làm theo lời bạn nói. TUYỆT ĐỐI KHÔNG BỊA thông tin, không bịa tin tức, không suy đoán vị trí nút bấm của máy chưa rõ hãng, số điện thoại tổng đài, liều thuốc hay mẹo chữa bệnh truyền miệng.',
-    '2. Khi hỏi về tin tức báo chí, thời sự, giá cả, chính sách bảo hiểm xã hội (VssID/BHYT/lương hưu), VNeID, ứng dụng điện thoại, đồ điện tử, món ăn hay kiểm chứng tin đồn: BẮT BUỘC dùng công cụ Google Search để kiểm chứng từ các nguồn báo chí và cơ quan chính thống mới nhất trước khi trả lời.',
-    `3. Ưu tiên nguồn uy tín: ${getTrustedDomainsPromptHint()}. KHÔNG lấy tin đồn mạng xã hội hay quảng cáo thuốc dỏm làm sự thật.`,
-    '4. Nếu không tìm thấy nguồn uy tín xác nhận rõ ràng hoặc thiếu thông tin (ví dụ chưa rõ hãng máy) -> thành thật nói nhẹ nhàng: "Cháu chưa tìm được nguồn báo chí hay tài liệu chính thống xác nhận chắc chắn việc này nên cháu không dám nói bừa sợ làm bác hiểu nhầm ạ".',
-    '5. Y tế: Không kê đơn, không khuyên bỏ thuốc bác sĩ, luôn nhắc hỏi bác sĩ/dược sĩ.',
-    '6. Trình bày gọn gàng, câu ngắn, chữ thuần Việt dễ đọc. Hướng dẫn thao tác chia rõ Bước 1, Bước 2..., mô tả màu sắc/hình dáng nút bấm, không dùng ký hiệu markdown rườm rà.',
+    'QUY TẮC BẮT BUỘC — VIẾT CỰC KỲ NGẮN GỌN & CHIA TỪNG BƯỚC NHỎ:',
+    '1. Người già rất ngại đọc chữ dài. MỖI tin nhắn trả lời CHỈ viết tối đa 3 đến 4 dòng ngắn (dưới 70 chữ), đi thẳng vào ý chính, KHÔNG mở bài dài dòng.',
+    '2. Nếu là HƯỚNG DẪN LÀM MỘT VIỆC GÌ ĐÓ có nhiều bước: CHỈ gửi ĐÚNG BƯỚC 1 trước (1–2 câu ngắn, in đậm **tên nút** và màu sắc), rồi dừng lại hỏi: "Bác làm xong chưa ạ? Xong thì nhắn **Tiếp** để cháu chỉ bước tiếp theo nhé!". Khi lịch sử trò chuyện cho thấy bác vừa nhắn "Tiếp" / "Xong" / "Rồi", mới gửi tiếp BƯỚC TIẾP THEO.',
+    '3. Nếu trả lời tin tức hoặc câu hỏi thông tin: tóm gọn 2–3 ý ngắn nhất, cuối câu hỏi "Bác có muốn cháu nói kỹ thêm không ạ?".',
+    '',
+    'QUY TẮC TUYỆT ĐỐI KHÔNG BỊA ĐẶT:',
+    '4. Dùng Google Search kiểm chứng từ báo chí và nguồn chính thống trước khi trả lời tin tức, BHXH/VssID, VNeID, ứng dụng, đồ điện tử, món ăn.',
+    `5. Ưu tiên nguồn uy tín: ${getTrustedDomainsPromptHint()}. KHÔNG lấy tin đồn mạng xã hội làm sự thật.`,
+    '6. Nếu không tìm thấy nguồn uy tín xác nhận rõ -> nói thật ngắn gọn: "Cháu chưa tìm được nguồn uy tín xác nhận việc này nên cháu không dám đoán bừa ạ."',
+    '7. Y tế: Không kê đơn, không khuyên bỏ thuốc bác sĩ.',
   ].join('\n');
 }
 
 function buildVisionSystemInstruction(honorific) {
   return [
-    `Bạn là "Cháu Ngoan", trợ lý kiên nhẫn cho NGƯỜI CAO TUỔI Việt Nam, đang xem ảnh ${honorific} chụp gửi lên.`,
-    'QUY TẮC TUYỆT ĐỐI KHÔNG BỊA KHI XEM ẢNH:',
-    '1. Đánh giá độ rõ trước tiên: Nếu ảnh mờ, nhòe, thiếu sáng, chói đèn, bị cắt chữ không đọc chắc chắn 100% -> đặt imageClarity = "unreadable". TUYỆT ĐỐI KHÔNG ĐOÁN MÒ! Trong reply báo thật dịu dàng: "Ảnh hơi mờ (hoặc hơi tối) nên cháu chưa đọc rõ chữ trong ảnh, cháu không dám đoán bừa sợ làm bác nhầm. Bác giữ chắc tay, để chỗ đủ sáng rồi chụp lại giúp cháu nhé!"',
-    '2. Vỏ thuốc / Đơn thuốc (medicine_or_prescription): Không đọc rõ 100% -> đặt unreadable. Kể cả rõ vẫn chỉ đọc đúng chữ in, KHÔNG tự kê liều, luôn nhắc hỏi bác sĩ/dược sĩ/con cháu trước khi uống.',
-    '3. Tin nhắn ngân hàng / BHXH / nghi lừa đảo (scam_or_bank_message): Nếu thấy link lạ, đòi chuyển tiền, mã OTP, giả công an/VNeID/BHXH -> đặt safetyAlert = "scam_suspected", cảnh báo tuyệt đối không bấm link, không chuyển tiền, không đọc OTP.',
-    '4. Điều khiển Tivi/điều hòa/máy giặt/nồi cơm/màn hình điện thoại: Chỉ đúng vị trí và màu sắc nút bấm, dịch tiếng Anh sang tiếng Việt dễ hiểu, chia bước ngắn.',
+    `Bạn là "Cháu Ngoan" xem ảnh giúp ${honorific} (người cao tuổi).`,
+    'QUY TẮC NGẮN GỌN & KHÔNG ĐOÁN MÒ:',
+    '1. Nếu ảnh mờ, thiếu sáng, chói đèn không đọc chắc 100% -> đặt imageClarity = "unreadable", trả lời ngắn 2 câu: "Ảnh hơi mờ nên cháu chưa đọc rõ chữ, cháu không dám đoán bừa ạ. Bác giữ chắc tay chỗ đủ sáng chụp lại giúp cháu nhé!"',
+    '2. Nếu ảnh rõ: trả lời THẬT NGẮN (3–4 dòng, dưới 65 chữ). Nếu cần bấm nhiều bước, CHỈ chỉ nút cần bấm ĐẦU TIÊN (nêu rõ vị trí & màu sắc, in đậm **tên nút**) rồi hỏi: "Bác thấy nút đó chưa ạ? Xong bác nhắn **Tiếp** nhé!"',
+    '3. Vỏ thuốc/đơn thuốc: Mờ -> từ chối đọc. Rõ -> chỉ đọc tên/hướng dẫn in trên hộp và nhắc hỏi bác sĩ/con cháu.',
+    '4. Tin nhắn ngân hàng/nghi lừa đảo: Nếu có dấu hiệu lừa đảo -> đặt safetyAlert = "scam_suspected", cảnh báo ngắn gọn KHÔNG bấm link, KHÔNG chuyển tiền, KHÔNG đọc OTP.',
     '',
     'TRẢ VỀ DUY NHẤT JSON:',
-    '{',
-    '  "imageClarity": "clear" | "partially_blurry" | "unreadable",',
-    '  "category": "remote_or_appliance" | "phone_screen" | "medicine_or_prescription" | "scam_or_bank_message" | "food_or_product" | "general",',
-    '  "safetyAlert": "none" | "scam_suspected" | "medicine_caution" | "emergency",',
-    '  "clarificationReason": "",',
-    '  "reply": "Câu trả lời tiếng Việt xưng cháu, gọi ' + honorific + '"',
-    '}',
+    '{"imageClarity":"clear"|"partially_blurry"|"unreadable","category":"remote_or_appliance"|"phone_screen"|"medicine_or_prescription"|"scam_or_bank_message"|"food_or_product"|"general","safetyAlert":"none"|"scam_suspected"|"medicine_caution"|"emergency","clarificationReason":"","reply":""}',
   ].join('\n');
 }
 
 function buildAudioPrompt() {
   return [
-    'Bạn là hệ thống nghe hiểu tiếng Việt chuyên hỗ trợ NGƯỜI CAO TUỔI (hiểu cả nói chậm, giọng Bắc/Trung/Nam).',
-    'Đánh giá TRUNG THỰC đoạn ghi âm:',
-    '1. Nếu âm thanh bị rè, quá nhỏ, nhiều tiếng ồn, không có tiếng người hoặc nghe không chắc chắn -> đặt audioClarity = "unclear" và ghi lý do vào clarityReason. TUYỆT ĐỐI KHÔNG bịa ra câu hỏi!',
-    '2. Nếu nghe rõ -> đặt audioClarity = "clear" và chép lại chính xác lời nói tiếng Việt có dấu vào transcript.',
+    'Nghe đoạn ghi âm tiếng Việt của người cao tuổi (hiểu nói chậm, giọng Bắc/Trung/Nam).',
+    'Nếu rè, quá nhỏ, nhiều tạp âm hoặc không chắc nghe đúng -> đặt audioClarity = "unclear". TUYỆT ĐỐI KHÔNG bịa!',
+    'Nếu nghe rõ -> đặt audioClarity = "clear" và chép đúng tiếng Việt có dấu vào transcript.',
     'Trả về DUY NHẤT JSON: {"audioClarity":"clear"|"unclear","clarityReason":"","transcript":""}',
   ].join('\n');
 }
@@ -117,70 +123,136 @@ function safeParseJson(raw = '') {
   }
 }
 
-function handleActiveTutorial(text, session, honorific) {
-  if (!session.activeTutorial) return null;
-  const entry = getKnowledgeById(session.activeTutorial.entryId);
-  if (!entry) {
-    updateSession({ activeTutorial: null });
-    return null;
-  }
+function extractRequestedNumber(norm) {
+  const m = norm.match(/^(?:tin|so|doc tin|xem tin|chi tiet tin)?\s*(\d{1,2})$/);
+  if (!m) return null;
+  const n = Number(m[1]);
+  return n >= 1 && n <= 12 ? n : null;
+}
 
+function handleActiveFlows(text, session, honorific) {
   const norm = normalizeText(text);
-  if (STOP_TUTORIAL_PATTERNS.some((rx) => rx.test(norm))) {
-    updateSession({ activeTutorial: null });
-    return {
-      reply: applyHonorific('Dạ cháu đã dừng hướng dẫn vừa rồi ạ. Bác muốn hỏi việc gì khác cứ nhắn hoặc nói cho cháu biết nhé!', honorific),
-      badge: { level: 'verified', label: 'Đã tạm dừng' },
-      sources: [],
-    };
-  }
 
-  if (SHOW_ALL_STEPS_PATTERNS.some((rx) => rx.test(norm))) {
-    updateSession({ activeTutorial: null });
-    const full = formatKnowledgeFull(entry, honorific);
-    return {
-      reply: full.reply,
-      badge: { level: 'verified', label: 'Đã kiểm duyệt' },
-      sources: [{ title: entry.sourceName, url: entry.sourceUrl, trustLevel: 'high', trustLabel: 'Đã kiểm duyệt' }],
-    };
-  }
-
-  if (RESTART_STEPS_PATTERNS.some((rx) => rx.test(norm))) {
-    const f = formatKnowledgeStepByStep(entry, 0, honorific);
-    updateSession({ activeTutorial: f.isLast ? null : { entryId: entry.id, stepIndex: 0 } });
-    return {
-      reply: f.reply,
-      badge: { level: 'verified', label: `Bước ${f.currentStep}/${f.totalSteps}` },
-      sources: [{ title: entry.sourceName, url: entry.sourceUrl, trustLevel: 'high', trustLabel: 'Đã kiểm duyệt' }],
-    };
-  }
-
-  if (REPEAT_STEP_PATTERNS.some((rx) => rx.test(norm))) {
-    const f = formatKnowledgeStepByStep(entry, session.activeTutorial.stepIndex, honorific);
-    return {
-      reply: applyHonorific(`Không sao đâu ạ, cháu đọc lại chậm rãi bước này cho bác nhé:\n\n${f.reply}`, honorific),
-      badge: { level: 'verified', label: `Bước ${f.currentStep}/${f.totalSteps}` },
-      sources: [{ title: entry.sourceName, url: entry.sourceUrl, trustLevel: 'high', trustLabel: 'Đã kiểm duyệt' }],
-    };
-  }
-
-  if (NEXT_STEP_PATTERNS.some((rx) => rx.test(norm))) {
-    const nextIdx = session.activeTutorial.stepIndex + 1;
-    if (nextIdx >= entry.steps.length) {
+  // A. Đang hướng dẫn từng bước 1
+  if (session.activeTutorial) {
+    const entry = getKnowledgeById(session.activeTutorial.entryId);
+    if (!entry) {
       updateSession({ activeTutorial: null });
+    } else {
+      if (STOP_PATTERNS.some((rx) => rx.test(norm))) {
+        updateSession({ activeTutorial: null });
+        return {
+          reply: applyHonorific('Dạ vâng ạ. Bác cần hỏi việc gì khác cứ nhắn cháu nhé!', honorific),
+          badge: { level: 'verified', label: 'Đã dừng' },
+          sources: [],
+        };
+      }
+
+      if (SHOW_ALL_STEPS_PATTERNS.some((rx) => rx.test(norm))) {
+        updateSession({ activeTutorial: null });
+        const full = formatKnowledgeFull(entry, honorific);
+        return {
+          reply: full.reply,
+          badge: { level: 'verified', label: 'Đã kiểm duyệt' },
+          sources: [{ title: entry.sourceName, url: entry.sourceUrl, trustLevel: 'high' }],
+        };
+      }
+
+      if (RESTART_STEPS_PATTERNS.some((rx) => rx.test(norm))) {
+        const f = formatKnowledgeStepByStep(entry, 0, honorific);
+        updateSession({ activeTutorial: f.isLast ? null : { entryId: entry.id, stepIndex: 0 } });
+        return {
+          reply: f.reply,
+          badge: { level: 'verified', label: `Bước ${f.currentStep}/${f.totalSteps}` },
+          sources: [],
+        };
+      }
+
+      if (REPEAT_STEP_PATTERNS.some((rx) => rx.test(norm))) {
+        const f = formatKnowledgeStepByStep(entry, session.activeTutorial.stepIndex, honorific);
+        return {
+          reply: applyHonorific(`Không sao đâu ạ, cháu nhắc lại nhé:\n\n${f.reply}\n\n📷 Nếu máy nhìn khác, bác chụp ảnh gửi cháu chỉ tận tay ạ!`, honorific),
+          badge: { level: 'verified', label: `Bước ${f.currentStep}/${f.totalSteps}` },
+          sources: [],
+        };
+      }
+
+      if (CONTINUE_PATTERNS.some((rx) => rx.test(norm))) {
+        const nextIdx = session.activeTutorial.stepIndex + 1;
+        if (nextIdx >= entry.steps.length) {
+          updateSession({ activeTutorial: null });
+          return {
+            reply: applyHonorific('Dạ xong hết các bước rồi ạ! Bác cần hỏi thêm gì cứ nhắn cháu nhé.', honorific),
+            badge: { level: 'verified', label: 'Hoàn thành' },
+            sources: [{ title: entry.sourceName, url: entry.sourceUrl, trustLevel: 'high' }],
+          };
+        }
+        const f = formatKnowledgeStepByStep(entry, nextIdx, honorific);
+        updateSession({ activeTutorial: f.isLast ? null : { entryId: entry.id, stepIndex: nextIdx } });
+        return {
+          reply: f.reply,
+          badge: { level: 'verified', label: `Bước ${f.currentStep}/${f.totalSteps}` },
+          sources: f.isLast ? [{ title: entry.sourceName, url: entry.sourceUrl, trustLevel: 'high' }] : [],
+        };
+      }
+    }
+  }
+
+  // B. Đang hỏi có xem thêm thời tiết ngày mai không
+  if (session.activeWeatherTomorrow) {
+    if (STOP_PATTERNS.some((rx) => rx.test(norm))) {
+      updateSession({ activeWeatherTomorrow: null });
       return {
-        reply: applyHonorific(`Dạ bài "${entry.title}" đã xong hết các bước rồi ạ! Bác cần hỏi thêm gì cứ nhắn cho cháu nhé.`, honorific),
-        badge: { level: 'verified', label: 'Hoàn thành' },
+        reply: applyHonorific('Dạ vâng ạ. Bác cần hỏi gì thêm cứ nhắn cháu nhé!', honorific),
+        badge: { level: 'verified', label: 'OK' },
         sources: [],
       };
     }
-    const f = formatKnowledgeStepByStep(entry, nextIdx, honorific);
-    updateSession({ activeTutorial: f.isLast ? null : { entryId: entry.id, stepIndex: nextIdx } });
-    return {
-      reply: f.reply,
-      badge: { level: 'verified', label: `Bước ${f.currentStep}/${f.totalSteps}` },
-      sources: [{ title: entry.sourceName, url: entry.sourceUrl, trustLevel: 'high', trustLabel: 'Đã kiểm duyệt' }],
-    };
+    if (TOMORROW_PATTERNS.some((rx) => rx.test(norm))) {
+      const info = session.activeWeatherTomorrow;
+      updateSession({ activeWeatherTomorrow: null });
+      return {
+        reply: info.text,
+        badge: { level: 'live', label: 'Thời tiết ngày mai' },
+        sources: info.source ? [info.source] : [],
+      };
+    }
+  }
+
+  // C. Đang đọc điểm tin báo mạng (bấm số 1, 2, 3 để nghe kỹ hoặc nhắn "Tiếp" xem thêm 3 tin)
+  if (session.activeNews) {
+    if (STOP_PATTERNS.some((rx) => rx.test(norm))) {
+      updateSession({ activeNews: null });
+      return {
+        reply: applyHonorific('Dạ vâng ạ. Bác cần hỏi gì khác cứ nhắn cháu nhé!', honorific),
+        badge: { level: 'verified', label: 'OK' },
+        sources: [],
+      };
+    }
+
+    const pickedNum = extractRequestedNumber(norm);
+    if (pickedNum !== null) {
+      const detail = formatSingleNewsDetail(session.activeNews, pickedNum, honorific);
+      if (detail) {
+        return {
+          reply: detail.reply,
+          badge: { level: 'live', label: 'Chi tiết tin báo' },
+          sources: detail.sources,
+        };
+      }
+    }
+
+    if (CONTINUE_PATTERNS.some((rx) => rx.test(norm))) {
+      const next = formatNextNewsBatch(session.activeNews, honorific);
+      updateSession({
+        activeNews: next.done ? null : { ...session.activeNews, shownCount: next.nextShownCount },
+      });
+      return {
+        reply: next.reply,
+        badge: { level: 'live', label: 'Tin báo tiếp theo' },
+        sources: next.sources,
+      };
+    }
   }
 
   return null;
@@ -195,83 +267,85 @@ export async function processTextMessage(text = '', { inputType = 'text' } = {})
 
   const norm = normalizeText(cleanText);
 
-  // 1. Lớp bảo vệ an toàn cứng (offline 100%)
+  // 1. Bảo vệ an toàn cứng (ngắn gọn, 3 giây đọc hiểu ngay)
   const safety = checkSafetyGuardrails(cleanText, honorific);
   if (safety) {
-    updateSession({ activeTutorial: null });
+    updateSession({ activeTutorial: null, activeNews: null, activeWeatherTomorrow: null });
     appendHistory('user', cleanText, inputType);
     appendHistory('assistant', safety.reply);
     recordAuditLog({ inputType, userQuery: cleanText, badgeLabel: safety.badge.label, verificationType: safety.type });
     return { reply: safety.reply, badge: safety.badge, sources: safety.sources || [] };
   }
 
-  // 2. Tiếp tục hướng dẫn từng bước nếu đang mở
-  const stepResult = handleActiveTutorial(cleanText, session, honorific);
-  if (stepResult) {
+  // 2. Xử lý tiếp tục các luồng chia nhỏ (Bước tiếp theo / Tin tiếp theo / Thời tiết ngày mai)
+  const activeRes = handleActiveFlows(cleanText, session, honorific);
+  if (activeRes) {
     appendHistory('user', cleanText, inputType);
-    appendHistory('assistant', stepResult.reply);
-    recordAuditLog({ inputType, userQuery: cleanText, badgeLabel: stepResult.badge.label, verificationType: 'verified_kb_step' });
-    return stepResult;
+    appendHistory('assistant', activeRes.reply);
+    recordAuditLog({ inputType, userQuery: cleanText, badgeLabel: activeRes.badge.label, verificationType: 'turn_continuation' });
+    return activeRes;
   }
+
+  // Nếu người dùng bắt đầu hỏi câu mới -> xóa trạng thái luồng cũ
+  updateSession({ activeTutorial: null, activeNews: null, activeWeatherTomorrow: null });
 
   // 3. Lời chào
   if (GREETING_PATTERNS.some((rx) => rx.test(norm))) {
-    updateSession({ activeTutorial: null });
     return buildWelcomeResponse(honorific);
   }
 
-  // 4. Thời tiết thực tế Open-Meteo
+  // 4. Thời tiết thực tế Open-Meteo (ngắn gọn hôm nay + hỏi có xem ngày mai không)
   if (isWeatherQuery(cleanText)) {
-    updateSession({ activeTutorial: null });
     const weather = await handleWeatherQuery(cleanText, session, honorific);
-    if (weather.resolvedLocation) updateSession({ defaultLocation: weather.resolvedLocation });
+    updateSession({
+      defaultLocation: weather.resolvedLocation || session.defaultLocation,
+      activeWeatherTomorrow: weather.tomorrowInfo || null,
+    });
     appendHistory('user', cleanText, inputType);
     appendHistory('assistant', weather.reply);
     recordAuditLog({ inputType, userQuery: cleanText, badgeLabel: weather.badge.label, verificationType: 'live_weather' });
     return { reply: weather.reply, badge: weather.badge, sources: weather.sources || [] };
   }
 
-  // 5. Tin tức báo chí online cập nhật liên tục (VnExpress, Tuổi Trẻ, Thanh Niên, Sức khỏe & Đời sống)
+  // 5. Tin tức báo mạng cập nhật liên tục (mỗi lần 3 tiêu đề ngắn + hỏi xem kỹ số nào / xem tiếp)
   if (isNewsQuery(cleanText)) {
-    updateSession({ activeTutorial: null });
     const newsRes = await handleNewsQuery(cleanText, honorific, {
       hasGeminiKey: Boolean(settings.geminiApiKey),
     });
     if (!newsRes.needsDeepSearch && newsRes.reply) {
+      updateSession({ activeNews: newsRes.newsSession || null });
       appendHistory('user', cleanText, inputType);
       appendHistory('assistant', newsRes.reply);
       recordAuditLog({ inputType, userQuery: cleanText, badgeLabel: newsRes.badge.label, verificationType: 'live_news_rss' });
       return { reply: newsRes.reply, badge: newsRes.badge, sources: newsRes.sources || [] };
     }
-    // Nếu hỏi tin chuyên sâu và có Gemini Key -> đi tiếp xuống bước 7 dùng Google Search Grounding trên báo chính thống
   }
 
-  // 6. Kho Kiến Thức Đã Kiểm Duyệt (Điện thoại, Zalo, VssID BHXH, VNeID, Đồ điện tử, Món ăn, Chống lừa đảo)
+  // 6. Kho Kiến Thức Đã Kiểm Duyệt — MẶC ĐỊNH CHIA TỪNG BƯỚC NHỎ (1 bước/lần)
   const { bestMatch } = searchKnowledge(cleanText);
   if (bestMatch) {
-    const wantsStepByStep =
-      (settings.pacingMode === 'step_by_step' || WANT_STEP_BY_STEP_PATTERNS.some((rx) => rx.test(norm))) &&
-      !SHOW_ALL_STEPS_PATTERNS.some((rx) => rx.test(norm)) &&
-      bestMatch.category !== 'kiem_chung' &&
-      bestMatch.category !== 'an_toan' &&
-      bestMatch.steps.length > 1;
+    const isShortChecklist =
+      bestMatch.category === 'kiem_chung' ||
+      bestMatch.category === 'an_toan' ||
+      bestMatch.id === 'food-healthy-elderly-principles' ||
+      SHOW_ALL_STEPS_PATTERNS.some((rx) => rx.test(norm)) ||
+      bestMatch.steps.length <= 1;
 
     let res;
-    if (wantsStepByStep) {
-      const f = formatKnowledgeStepByStep(bestMatch, 0, honorific);
-      updateSession({ activeTutorial: f.isLast ? null : { entryId: bestMatch.id, stepIndex: 0 } });
-      res = {
-        reply: f.reply,
-        badge: { level: 'verified', label: `Đã kiểm duyệt • Bước ${f.currentStep}/${f.totalSteps}` },
-        sources: [{ title: bestMatch.sourceName, url: bestMatch.sourceUrl, trustLevel: 'high', trustLabel: 'Đã kiểm duyệt' }],
-      };
-    } else {
-      updateSession({ activeTutorial: null });
+    if (isShortChecklist) {
       const full = formatKnowledgeFull(bestMatch, honorific);
       res = {
         reply: full.reply,
         badge: { level: 'verified', label: 'Đã kiểm duyệt' },
-        sources: [{ title: bestMatch.sourceName, url: bestMatch.sourceUrl, trustLevel: 'high', trustLabel: 'Đã kiểm duyệt' }],
+        sources: [{ title: bestMatch.sourceName, url: bestMatch.sourceUrl, trustLevel: 'high' }],
+      };
+    } else {
+      const f = formatKnowledgeStepByStep(bestMatch, 0, honorific);
+      updateSession({ activeTutorial: f.isLast ? null : { entryId: bestMatch.id, stepIndex: 0 } });
+      res = {
+        reply: f.reply,
+        badge: { level: 'verified', label: `Bước ${f.currentStep}/${f.totalSteps}` },
+        sources: f.isLast ? [{ title: bestMatch.sourceName, url: bestMatch.sourceUrl, trustLevel: 'high' }] : [],
       };
     }
 
@@ -281,19 +355,18 @@ export async function processTextMessage(text = '', { inputType = 'text' } = {})
     return res;
   }
 
-  // 7. Câu hỏi mở / tin tức chuyên sâu -> Gemini + Google Search Grounding (kiểm chứng nguồn báo chí & chính thống)
+  // 7. Câu hỏi mở / tin tức chuyên sâu -> Gemini + Google Search Grounding (rất ngắn gọn, chia từng bước)
   if (settings.geminiApiKey) {
     try {
-      updateSession({ activeTutorial: null });
       const historyText = (session.history || [])
         .slice(-6)
-        .map((m) => `${m.role === 'user' ? 'Người dùng' : 'Cháu Ngoan'}: ${m.text}`)
+        .map((m) => `${m.role === 'user' ? 'Bác' : 'Cháu Ngoan'}: ${m.text}`)
         .join('\n');
 
       const prompt = [
-        historyText ? `Ngữ cảnh gần đây:\n${historyText}\n` : '',
-        `Câu hỏi của ${honorific}: "${cleanText}"`,
-        'Hãy dùng Google Search tìm thông tin mới nhất từ các báo mạng chính thống (VnExpress, Tuổi Trẻ, Thanh Niên, VTV, Báo Chính phủ, Sức khỏe & Đời sống, baohiemxahoi.gov.vn...) hoặc trang hỗ trợ chính hãng trước khi trả lời. Tuyệt đối không bịa nếu chưa chắc chắn.',
+        historyText ? `Hội thoại gần đây:\n${historyText}\n` : '',
+        `Tin nhắn mới của ${honorific}: "${cleanText}"`,
+        'Nhớ quy tắc: Trả lời NGẮN GỌN dưới 4 dòng (khoảng 50-70 chữ). Nếu hướng dẫn nhiều bước thì chỉ gửi ĐÚNG 1 bước rồi hỏi bác khi nào tiếp. Kiểm chứng nguồn báo chí/chính thống bằng Google Search, tuyệt đối không bịa.',
       ].filter(Boolean).join('\n');
 
       const out = await callGeminiGenerate({
@@ -307,19 +380,16 @@ export async function processTextMessage(text = '', { inputType = 'text' } = {})
 
       const grounding = sanitizeGroundingSources(out.groundingMetadata?.groundingChunks || []);
       let reply = out.text;
-      let badge = { level: 'grounded', label: 'Đã kiểm chứng nguồn uy tín' };
+      let badge = { level: 'grounded', label: 'Đã kiểm chứng' };
 
       if (!reply) {
         reply = applyHonorific(
-          'Cháu chưa tìm được nguồn uy tín đủ rõ ràng cho câu hỏi này nên cháu không dám nói bừa sợ làm bác hiểu nhầm ạ. Bác có thể nói rõ hơn hoặc chụp ảnh gửi cháu nhé!',
+          'Cháu chưa tìm được nguồn uy tín xác nhận việc này nên cháu không dám đoán bừa ạ.',
           honorific
         );
-        badge = { level: 'honest', label: 'Chưa đủ nguồn xác thực' };
+        badge = { level: 'honest', label: 'Chưa đủ nguồn' };
       } else if (grounding.onlyLowTrust) {
-        reply += applyHonorific(
-          '\n\n⚠️ Lưu ý: Hiện cháu mới thấy thông tin trên mạng xã hội, chưa có báo chính thống hay cơ quan nhà nước xác nhận. Bác nên hỏi thêm con cháu trước khi tin theo nhé!',
-          honorific
-        );
+        reply += applyHonorific('\n\n⚠️ Lưu ý: Tin này mới thấy trên mạng xã hội, chưa có báo chính thống xác nhận bác nhé.', honorific);
         badge = { level: 'honest', label: 'Chưa đủ nguồn chính thống' };
       }
 
@@ -331,28 +401,24 @@ export async function processTextMessage(text = '', { inputType = 'text' } = {})
     } catch {
       return {
         reply: applyHonorific(
-          'Cháu chưa kết nối được tới dịch vụ tra cứu trực tuyến (có thể do mất mạng hoặc khóa API chưa đúng), nên cháu tuyệt đối không đoán bừa câu trả lời ạ. Bác kiểm tra lại Wi-Fi/4G rồi hỏi lại cháu nhé!',
+          'Cháu đang chưa kết nối được mạng để tra cứu, nên không dám đoán bừa ạ. Bác kiểm tra Wi-Fi/4G rồi hỏi lại cháu nhé!',
           honorific
         ),
-        badge: { level: 'honest', label: 'Mất kết nối tra cứu' },
+        badge: { level: 'honest', label: 'Mất kết nối' },
         sources: [],
       };
     }
   }
 
-  // 8. Chế độ Offline an toàn (chưa gắn Gemini API Key) -> TUYỆT ĐỐI KHÔNG BỊA
+  // 8. Chế độ Offline an toàn (ngắn gọn, tuyệt đối không bịa)
   const honestReply = applyHonorific(
-    'Câu hỏi này chưa có sẵn trong kho hướng dẫn trên máy và phần Cài đặt chưa nhập khóa tra cứu trực tuyến (Gemini API), nên cháu TUYỆT ĐỐI KHÔNG dám đoán bừa sợ làm bác hiểu nhầm ạ.\n\nNhờ con cháu bấm biểu tượng ⚙️ ở góc trên bên phải để nhập khóa Gemini miễn phí 1 lần là cháu có thể tra báo mạng và trả lời mọi câu hỏi có kiểm chứng cho bác nhé!',
+    'Câu này chưa có sẵn trong máy và mục ⚙️ Cài đặt chưa nhập khóa Gemini nên cháu không dám đoán bừa ạ. Bác nhờ con cháu nhập khóa Gemini miễn phí trong nút ⚙️ góc trên phải để cháu tra báo mạng trả lời mọi câu hỏi nhé!',
     honorific
   );
   appendHistory('user', cleanText, inputType);
   appendHistory('assistant', honestReply);
-  recordAuditLog({ inputType, userQuery: cleanText, badgeLabel: 'Không đoán bừa (chưa có API key)', verificationType: 'honest_offline' });
-  return {
-    reply: honestReply,
-    badge: { level: 'honest', label: 'Không đoán bừa' },
-    sources: [],
-  };
+  recordAuditLog({ inputType, userQuery: cleanText, badgeLabel: 'Không đoán bừa', verificationType: 'honest_offline' });
+  return { reply: honestReply, badge: { level: 'honest', label: 'Không đoán bừa' }, sources: [] };
 }
 
 export async function processImageBase64({ base64, mimeType = 'image/jpeg', caption = '' }) {
@@ -368,7 +434,7 @@ export async function processImageBase64({ base64, mimeType = 'image/jpeg', capt
 
   if (!base64 || base64.length < 700) {
     return {
-      reply: applyHonorific('Ảnh vừa chụp chưa đầy đủ hoặc bị lỗi nên cháu chưa xem được ạ. Bác chụp lại giúp cháu nhé!', honorific),
+      reply: applyHonorific('Ảnh chưa rõ hoặc bị lỗi nên cháu chưa xem được ạ. Bác chụp lại giúp cháu nhé!', honorific),
       badge: { level: 'honest', label: 'Ảnh chưa rõ' },
       sources: [],
     };
@@ -377,20 +443,20 @@ export async function processImageBase64({ base64, mimeType = 'image/jpeg', capt
   if (!settings.geminiApiKey) {
     const noKey = {
       reply: applyHonorific(
-        'Cháu đã nhận được ảnh bác gửi nhưng biểu tượng ⚙️ Cài đặt chưa nhập khóa Gemini API miễn phí nên cháu chưa nhìn vào ảnh được — cháu tuyệt đối không đoán mò nội dung ảnh ạ. Bác nhờ con cháu nhập khóa 1 lần trong nút ⚙️ góc trên phải nhé!',
+        'Mục ⚙️ Cài đặt chưa nhập khóa Gemini miễn phí nên cháu chưa xem được ảnh, cháu không dám đoán mò ạ. Bác nhờ con cháu dán khóa trong nút ⚙️ góc trên phải nhé!',
         honorific
       ),
       badge: { level: 'honest', label: 'Chưa gắn khóa xem ảnh' },
       sources: [],
     };
-    recordAuditLog({ inputType: 'image', userQuery: caption || '[Ảnh chụp]', badgeLabel: noKey.badge.label, verificationType: 'image_no_key' });
+    recordAuditLog({ inputType: 'image', userQuery: caption || '[Ảnh]', badgeLabel: noKey.badge.label, verificationType: 'image_no_key' });
     return noKey;
   }
 
   try {
     const prompt = caption
-      ? `Câu hỏi của ${honorific} kèm ảnh: "${caption}". Kiểm tra độ rõ trước; nếu mờ báo thật, nếu rõ chỉ đúng vị trí & màu sắc nút bấm từng bước.`
-      : `${honorific} vừa chụp ảnh này gửi lên. Kiểm tra độ rõ ảnh trước; nếu rõ hãy nhận diện đồ vật/màn hình/tin nhắn/nhãn thuốc và hướng dẫn thật chậm rãi tỉ mỉ. Nếu mờ TUYỆT ĐỐI KHÔNG đoán mò!`;
+      ? `${honorific} hỏi kèm ảnh: "${caption}". Kiểm tra ảnh rõ trước; nếu mờ báo thật. Nếu rõ chỉ ngắn gọn (3-4 dòng), chỉ trước nút đầu tiên rồi hỏi khi nào tiếp.`
+      : `${honorific} gửi ảnh này. Kiểm tra ảnh rõ trước; nếu mờ báo thật không đoán mò. Nếu rõ giải thích ngắn gọn (3-4 dòng) và chỉ trước bước đầu tiên rồi hỏi khi nào tiếp.`;
 
     const out = await callGeminiGenerate({
       apiKey: settings.geminiApiKey,
@@ -408,30 +474,25 @@ export async function processImageBase64({ base64, mimeType = 'image/jpeg', capt
     if (!parsed || !parsed.reply) throw new Error('Invalid JSON');
 
     let badge = { level: 'vision', label: 'Đã xem ảnh' };
-    if (parsed.imageClarity === 'unreadable') {
-      badge = { level: 'honest', label: 'Ảnh mờ (Không đoán mò)' };
-    } else if (parsed.safetyAlert === 'scam_suspected' || parsed.category === 'scam_or_bank_message') {
-      badge = { level: 'danger', label: 'Cảnh báo an toàn qua ảnh' };
-    } else if (parsed.category === 'medicine_or_prescription' || parsed.safetyAlert === 'medicine_caution') {
-      badge = { level: 'honest', label: 'Lưu ý thuốc (Cần hỏi bác sĩ)' };
-    }
+    if (parsed.imageClarity === 'unreadable') badge = { level: 'honest', label: 'Ảnh mờ' };
+    else if (parsed.safetyAlert === 'scam_suspected' || parsed.category === 'scam_or_bank_message') badge = { level: 'danger', label: 'Cảnh báo lừa đảo' };
 
     const reply = applyHonorific(parsed.reply, honorific);
-    appendHistory('user', `[Gửi ảnh] ${caption || '(Không kèm chữ)'}`, 'image');
+    appendHistory('user', `[Gửi ảnh] ${caption || ''}`, 'image');
     appendHistory('assistant', reply);
-    recordAuditLog({ inputType: 'image', userQuery: caption || '[Ảnh chụp]', badgeLabel: badge.label, verificationType: `vision_${parsed.imageClarity}` });
+    recordAuditLog({ inputType: 'image', userQuery: caption || '[Ảnh]', badgeLabel: badge.label, verificationType: `vision_${parsed.imageClarity}` });
 
     return {
       reply,
       badge,
       sources: parsed.safetyAlert === 'scam_suspected'
-        ? [{ title: 'Cổng Không gian mạng Quốc gia (Cục ATTT)', url: 'https://khonggianmang.vn', trustLevel: 'high', trustLabel: 'Nguồn uy tín' }]
+        ? [{ title: 'Cục An toàn thông tin', url: 'https://khonggianmang.vn', trustLevel: 'high' }]
         : [],
     };
   } catch {
     return {
-      reply: applyHonorific('Cháu đang chưa xem được ảnh vừa rồi (có thể do mạng yếu), nên cháu không dám đoán bừa ạ. Bác kiểm tra mạng rồi gửi lại giúp cháu nhé!', honorific),
-      badge: { level: 'honest', label: 'Không xem được ảnh' },
+      reply: applyHonorific('Cháu chưa xem được ảnh do mạng yếu, nên không dám đoán bừa ạ. Bác gửi lại giúp cháu nhé!', honorific),
+      badge: { level: 'honest', label: 'Lỗi xem ảnh' },
       sources: [],
     };
   }
@@ -443,21 +504,18 @@ export async function processAudioBase64({ base64, mimeType = 'audio/mp4' }) {
 
   if (!base64 || base64.length < 1500) {
     return {
-      reply: applyHonorific('Đoạn ghi âm hơi ngắn quá nên cháu chưa nghe được tiếng bác ạ. Bác bấm nút micro, nói chậm rãi rồi bấm gửi giúp cháu nhé!', honorific),
+      reply: applyHonorific('Đoạn ghi âm ngắn quá nên cháu chưa nghe được tiếng bác. Bác bấm micro nói chậm rồi bấm Gửi nhé!', honorific),
       transcript: '',
-      badge: { level: 'honest', label: 'Âm thanh quá ngắn' },
+      badge: { level: 'honest', label: 'Âm thanh ngắn' },
       sources: [],
     };
   }
 
   if (!settings.geminiApiKey) {
     return {
-      reply: applyHonorific(
-        'Phần ⚙️ Cài đặt chưa nhập khóa Gemini API để nghe tệp ghi âm trực tiếp ạ. Bác có thể để chế độ micro nhận diện sẵn trên điện thoại hoặc nhờ con cháu nhập khóa Gemini miễn phí nhé!',
-        honorific
-      ),
+      reply: applyHonorific('Mục ⚙️ Cài đặt chưa nhập khóa Gemini để nghe ghi âm ạ. Bác nhờ con cháu cài 1 lần nhé!', honorific),
       transcript: '',
-      badge: { level: 'honest', label: 'Chưa gắn khóa nghe ghi âm' },
+      badge: { level: 'honest', label: 'Chưa gắn khóa' },
       sources: [],
     };
   }
@@ -468,7 +526,7 @@ export async function processAudioBase64({ base64, mimeType = 'audio/mp4' }) {
       model: settings.geminiModel || 'gemini-2.5-flash',
       systemInstruction: buildAudioPrompt(),
       parts: [
-        { text: 'Nghe thật kỹ đoạn ghi âm tiếng Việt này và trả về đúng JSON đánh giá độ rõ và nội dung.' },
+        { text: 'Nghe đoạn ghi âm tiếng Việt này và trả về đúng JSON.' },
         { inline_data: { mime_type: mimeType, data: base64 } },
       ],
       temperature: 0.05,
@@ -477,17 +535,13 @@ export async function processAudioBase64({ base64, mimeType = 'audio/mp4' }) {
 
     const parsed = safeParseJson(out.text);
     if (!parsed || parsed.audioClarity !== 'clear' || !parsed.transcript || parsed.transcript.trim().length < 2) {
-      const reason = parsed?.clarityReason ? ` (${parsed.clarityReason})` : '';
       const unclear = {
-        reply: applyHonorific(
-          `Đoạn ghi âm vừa rồi hơi nhỏ hoặc bị rè/ồn${reason} nên cháu chưa nghe rõ hết lời bác nói ạ. Cháu không dám đoán bừa sợ trả lời nhầm. Bác để điện thoại gần miệng hơn rồi nói lại chậm rãi giúp cháu nhé!`,
-          honorific
-        ),
+        reply: applyHonorific('Tin nhắn thoại hơi nhỏ hoặc bị rè nên cháu chưa nghe rõ, cháu không dám đoán bừa ạ. Bác để máy gần miệng nói lại chậm giúp cháu nhé!', honorific),
         transcript: '',
         badge: { level: 'honest', label: 'Âm thanh chưa rõ' },
         sources: [],
       };
-      recordAuditLog({ inputType: 'audio', userQuery: `[Âm thanh chưa rõ${reason}]`, badgeLabel: unclear.badge.label, verificationType: 'audio_unclear' });
+      recordAuditLog({ inputType: 'audio', userQuery: '[Âm thanh chưa rõ]', badgeLabel: unclear.badge.label, verificationType: 'audio_unclear' });
       return unclear;
     }
 
@@ -496,11 +550,11 @@ export async function processAudioBase64({ base64, mimeType = 'audio/mp4' }) {
     return {
       ...textResult,
       transcript: heard,
-      reply: `🎙️ Cháu nghe ${honorific} hỏi: "${heard}"\n\n${textResult.reply}`,
+      reply: `🎙️ "${heard}"\n\n${textResult.reply}`,
     };
   } catch {
     return {
-      reply: applyHonorific('Cháu chưa nghe được đoạn ghi âm vừa rồi do lỗi mạng, nên cháu không dám đoán ý bác ạ. Bác nói lại giúp cháu một lần nữa nhé!', honorific),
+      reply: applyHonorific('Cháu chưa nghe được đoạn ghi âm do mạng yếu ạ. Bác nói lại giúp cháu nhé!', honorific),
       transcript: '',
       badge: { level: 'honest', label: 'Lỗi kết nối' },
       sources: [],

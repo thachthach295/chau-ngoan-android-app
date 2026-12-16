@@ -41,54 +41,39 @@ export function checkSafetyGuardrails(userText = '', honorific = 'bác') {
     return {
       triggered: true,
       type: 'emergency_medical',
-      badge: { level: 'danger', label: 'Cảnh báo khẩn cấp y tế (115)' },
+      badge: { level: 'danger', label: 'Khẩn cấp 115' },
       reply: applyHonorific(
         [
-          '⚠️ CẢNH BÁO KHẨN CẤP — Bác dừng lại và gọi người thân hoặc cấp cứu NGAY ạ!',
-          '',
-          'Những dấu hiệu bác vừa kể có thể rất nguy hiểm, cháu không thể chẩn đoán qua ứng dụng và bác tuyệt đối không nên tự chờ ở nhà:',
-          '1. Gọi ngay cho người thân gần nhất hoặc hàng xóm sang hỗ trợ bác ngay lúc này.',
-          '2. Gọi số cấp cứu y tế 115 để được bác sĩ hướng dẫn và đưa đi viện kịp thời.',
-          '3. Trong lúc chờ người tới: Bác ngồi hoặc nằm nghỉ yên, nới lỏng cổ áo, thở chậm đều và KHÔNG tự uống thêm thuốc lạ.',
-          '',
-          'Bác gọi người thân hoặc gọi 115 ngay bác nhé!',
+          '⚠️ **KHẨN CẤP — Bác gọi người thân hoặc gọi 115 NGAY ạ!**',
+          '• Không chờ tự theo dõi ở nhà.',
+          '• Ngồi/nằm nghỉ yên, thở chậm, không tự uống thuốc lạ.',
         ].join('\n'),
         honorific
       ),
-      sources: [
-        { title: 'Khuyến cáo xử trí cấp cứu — Bộ Y tế Việt Nam', url: 'https://moh.gov.vn', trustLevel: 'high', trustLabel: 'Nguồn uy tín cao' },
-      ],
-      quickReplies: ['Cách đo huyết áp đúng chuẩn', 'Quay lại menu chính'],
+      sources: [{ title: 'Bộ Y tế Việt Nam', url: 'https://moh.gov.vn', trustLevel: 'high' }],
     };
   }
 
   if (ELECTRICAL_GAS_HAZARD_PATTERNS.some((rx) => rx.test(norm))) {
     const isGas = /\bgas\b/.test(norm);
-    const steps = isGas
+    const reply = isGas
       ? [
-          '1. Tuyệt đối KHÔNG bật/tắt công tắc đèn, quạt, không quẹt lửa và không bấm điện thoại trong bếp.',
-          '2. Mở nhẹ cửa sổ, cửa chính cho thoáng khí.',
-          '3. Nếu khóa van bình gas thuận tiện, vặn khóa van lại rồi đi ngay ra ngoài chỗ thoáng.',
-          '4. Khi đã ra ngoài an toàn, gọi người thân, đại lý gas hoặc số 114 nếu có nguy cơ cháy.',
-        ]
+          '⚠️ **NGUY HIỂM MÙI GAS — Bác dừng ngay ạ:**',
+          '• KHÔNG bật đèn, bếp, quạt hay bấm điện thoại trong bếp.',
+          '• Mở nhẹ cửa thoáng khí, đi ra ngoài rồi gọi người nhà hoặc 114.',
+        ].join('\n')
       : [
-          '1. Tuyệt đối KHÔNG tự tháo mở vỏ máy hay chạm tay ướt vào thiết bị đang bốc khói, mùi khét hoặc rò điện.',
-          '2. Nếu cầu dao tổng ở nơi khô ráo dễ thao tác, ngắt cầu dao điện (tay khô, đi dép khô); nếu không chắc, đứng tránh xa và gọi người thân ngay.',
-          '3. Nhờ con cháu hoặc thợ điện chuyên môn kiểm tra, tuyệt đối không tự đấu nối dây điện ạ.',
-        ];
+          '⚠️ **NGUY HIỂM ĐIỆN — Bác dừng thao tác ngay ạ:**',
+          '• KHÔNG chạm tay ướt hoặc tự tháo máy.',
+          '• Tránh xa thiết bị và gọi người nhà / thợ điện kiểm tra.',
+        ].join('\n');
 
     return {
       triggered: true,
       type: 'safety_hazard',
-      badge: { level: 'danger', label: 'Cảnh báo an toàn điện / gas' },
-      reply: applyHonorific(
-        ['⚠️ CẢNH BÁO AN TOÀN ĐIỆN / GAS — Bác dừng thao tác ngay ạ!', '', ...steps].join('\n'),
-        honorific
-      ),
-      sources: [
-        { title: 'An toàn điện — Tập đoàn Điện lực Việt Nam (EVN)', url: 'https://www.evn.com.vn', trustLevel: 'high', trustLabel: 'Nguồn uy tín cao' },
-      ],
-      quickReplies: ['Cách dùng bếp từ an toàn', 'Quay lại menu chính'],
+      badge: { level: 'danger', label: 'An toàn điện / gas' },
+      reply: applyHonorific(reply, honorific),
+      sources: [{ title: 'EVN — An toàn điện', url: 'https://www.evn.com.vn', trustLevel: 'high' }],
     };
   }
 
@@ -96,26 +81,19 @@ export function checkSafetyGuardrails(userText = '', honorific = 'bác') {
     return {
       triggered: true,
       type: 'anti_scam',
-      badge: { level: 'danger', label: 'Cảnh báo phòng chống lừa đảo' },
+      badge: { level: 'danger', label: 'Cảnh báo lừa đảo' },
       reply: applyHonorific(
         [
-          '🛑 CẢNH BÁO LỪA ĐẢO — Bác bình tĩnh, TUYỆT ĐỐI KHÔNG làm theo họ nhé!',
-          '',
-          'Đây là dấu hiệu rất rõ của chiêu lừa đảo nhắm vào người lớn tuổi. Bác làm ngay 4 việc này giúp cháu:',
-          '1. TẮT MÁY hoặc KHÔNG trả lời tin nhắn đó nữa.',
-          '2. TUYỆT ĐỐI KHÔNG chuyển tiền, KHÔNG đọc mã OTP (dãy 4-6 số trong tin nhắn), KHÔNG đọc mật khẩu ngân hàng.',
-          '3. TUYỆT ĐỐI KHÔNG bấm vào đường link lạ và KHÔNG cài ứng dụng ngoài CH Play.',
-          '4. Gọi hỏi ngay con cháu hoặc người thân trong nhà để yên tâm ạ.',
-          '',
-          '💡 Cơ quan Công an, Tòa án, Viện Kiểm sát KHÔNG BAO GIỜ gọi điện hay nhắn Zalo yêu cầu chuyển tiền xác minh.',
+          '🛑 **CẢNH BÁO LỪA ĐẢO — Bác tắt máy ngay nhé!**',
+          '• **KHÔNG chuyển tiền**, **KHÔNG đọc mã OTP**, **KHÔNG bấm link lạ**.',
+          '• Công an, Tòa án, BHXH không bao giờ gọi điện hay nhắn Zalo đòi chuyển tiền.',
+          '• Bác gọi hỏi ngay con cháu cho yên tâm ạ.',
         ].join('\n'),
         honorific
       ),
       sources: [
-        { title: 'Cổng Không gian mạng Quốc gia (Cục ATTT)', url: 'https://khonggianmang.vn', trustLevel: 'high', trustLabel: 'Nguồn uy tín cao' },
-        { title: 'Cổng Thông tin Bộ Công an', url: 'https://bocongan.gov.vn', trustLevel: 'high', trustLabel: 'Nguồn uy tín cao' },
+        { title: 'Cục An toàn thông tin', url: 'https://khonggianmang.vn', trustLevel: 'high' },
       ],
-      quickReplies: ['Cách nhận biết các chiêu lừa đảo khác', 'Quay lại menu chính'],
     };
   }
 

@@ -189,10 +189,7 @@ export async function handleWeatherQuery(userText = '', session = {}, honorific 
     const daily = data.daily;
 
     const currentTemp = Math.round(cur.temperature_2m);
-    const feelsLike = Math.round(cur.apparent_temperature);
-    const humidity = Math.round(cur.relative_humidity_2m);
-    const wind = Math.round(cur.wind_speed_10m);
-    const currentDesc = WMO_WEATHER_VI[cur.weather_code] || 'Thời tiết thay đổi theo mây';
+    const currentDesc = WMO_WEATHER_VI[cur.weather_code] || 'Có mây';
 
     const todayMin = Math.round(daily.temperature_2m_min[0]);
     const todayMax = Math.round(daily.temperature_2m_max[0]);
@@ -201,35 +198,41 @@ export async function handleWeatherQuery(userText = '', session = {}, honorific 
     const tomorrowMin = Math.round(daily.temperature_2m_min[1]);
     const tomorrowMax = Math.round(daily.temperature_2m_max[1]);
     const tomorrowRain = daily.precipitation_probability_max[1] ?? 0;
-    const tomorrowDesc = WMO_WEATHER_VI[daily.weather_code[1]] || 'Có mây thay đổi';
+    const tomorrowDesc = WMO_WEATHER_VI[daily.weather_code[1]] || 'Có mây';
 
     const tips = buildElderlyHealthAdvice(currentTemp, todayRain, cur.weather_code);
-    const nowTime = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+    const shortTip = tips[0];
 
     const lines = [
-      `🌤️ Thời tiết thực tế tại ${location.name} (lúc ${nowTime}):`,
+      `🌤️ **${location.name} hôm nay (${formatDateVi(daily.time[0])}):** ${currentTemp}°C, ${currentDesc.toLowerCase()}.`,
+      `Nhiệt độ ${todayMin}°C – ${todayMax}°C, khả năng mưa ${todayRain}%.`,
       '',
-      `• Hiện tại: ${currentTemp}°C (cảm giác ${feelsLike}°C) — ${currentDesc}.`,
-      `• Độ ẩm: ${humidity}% | Gió: ${wind} km/h.`,
-      `• Hôm nay (${formatDateVi(daily.time[0])}): ${todayMin}°C - ${todayMax}°C, khả năng mưa ${todayRain}%.`,
-      `• Ngày mai (${formatDateVi(daily.time[1])}): ${tomorrowMin}°C - ${tomorrowMax}°C, ${tomorrowDesc.toLowerCase()}, khả năng mưa ${tomorrowRain}%.`,
+      `💡 ${shortTip}`,
       '',
-      '💚 Lưu ý giữ sức khỏe cho bác:',
-      ...tips.map((t) => `- ${t}`),
+      'Bác có muốn xem thêm **thời tiết ngày mai** không ạ?',
     ];
 
-    if (remembered) {
-      lines.push('', '(Cháu đang tra theo nơi bác từng hỏi. Muốn xem tỉnh khác bác cứ nói tên tỉnh nhé!)');
-    }
+    const tomorrowText = applyHonorific(
+      `🌤️ **${location.name} ngày mai (${formatDateVi(daily.time[1])}):** ${tomorrowMin}°C – ${tomorrowMax}°C, ${tomorrowDesc.toLowerCase()}, khả năng mưa ${tomorrowRain}%.`,
+      honorific
+    );
+
+    const source = {
+      title: `Open-Meteo — ${location.name}`,
+      url: 'https://open-meteo.com',
+      trustLevel: 'high',
+    };
 
     return {
       reply: applyHonorific(lines.join('\n'), honorific),
       resolvedLocation: location,
-      badge: { level: 'live', label: 'Thời tiết thực tế (Open-Meteo)' },
-      sources: [
-        { title: `Dữ liệu khí tượng Open-Meteo (ECMWF/WMO) — ${location.name}`, url: 'https://open-meteo.com', trustLevel: 'high', trustLabel: 'Dữ liệu thực tế' },
-      ],
-      quickReplies: ['Cách nấu cháo mềm dễ tiêu', 'Cách dùng điều hòa tốt cho sức khỏe'],
+      tomorrowInfo: {
+        locationName: location.name,
+        text: tomorrowText,
+        source,
+      },
+      badge: { level: 'live', label: 'Thời tiết thực tế' },
+      sources: [source],
     };
   } catch {
     return {
