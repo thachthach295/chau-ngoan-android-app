@@ -1,0 +1,494 @@
+[
+  {
+    "id": "phone-font-size",
+    "category": "dien_thoai",
+    "categoryLabel": "Điện thoại & Ứng dụng",
+    "title": "Cách tăng cỡ chữ trên điện thoại cho dễ đọc",
+    "summary": "Hướng dẫn phóng to chữ trên cả điện thoại Android (Samsung, Oppo, Xiaomi...) và iPhone.",
+    "keywords": [
+      "tang co chu",
+      "chu nho qua",
+      "phong to chu",
+      "chu to hon",
+      "khong nhin ro chu",
+      "chinh co chu dien thoai",
+      "co chu zalo"
+    ],
+    "steps": [
+      "Trước hết bác mở biểu tượng \"Cài đặt\" (hình bánh răng màu xám) trên màn hình chính của điện thoại.",
+      "Nếu bác dùng điện thoại Android (Samsung, Oppo, Xiaomi...): Bác kéo màn hình xuống, tìm mục \"Màn hình\" (hoặc \"Màn hình và độ sáng\") rồi bấm vào đó. Tiếp theo bấm vào \"Cỡ chữ và kiểu chữ\" (hoặc \"Kích thước phông chữ\").",
+      "Nếu bác dùng iPhone: Trong mục \"Cài đặt\", bác kéo xuống tìm mục \"Màn hình & Độ sáng\", rồi bấm vào \"Cỡ chữ\".",
+      "Trên màn hình sẽ hiện ra một thanh ngang có chấm tròn. Bác dùng ngón tay kéo chấm tròn sang bên phải cho đến khi thấy chữ mẫu phía trên to rõ vừa mắt bác.",
+      "Để tăng riêng cỡ chữ trong Zalo: Bác mở Zalo -> bấm mục \"Cá nhân\" (góc dưới bên phải) -> bấm hình bánh răng góc trên phải -> chọn \"Giao diện và ngôn ngữ\" -> chọn \"Đổi cỡ chữ\" rồi kéo to lên là xong ạ."
+    ],
+    "importantNote": "Nếu bác chưa biết máy mình là Android hay iPhone, bác chỉ cần chụp ảnh màn hình \"Cài đặt\" gửi cho cháu, cháu sẽ chỉ đúng từng chữ trên máy của bác nhé.",
+    "sourceName": "Trung tâm Trợ giúp Google Android, Apple Support & Zalo Help",
+    "sourceUrl": "https://support.google.com/accessibility/android/answer/11183305?hl=vi",
+    "verifiedBy": "Ban kiểm duyệt Cháu Ngoan",
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "zalo-video-call",
+    "category": "dien_thoai",
+    "categoryLabel": "Điện thoại & Ứng dụng",
+    "title": "Cách gọi video (gọi thấy hình) trên Zalo cho con cháu",
+    "summary": "Các bước gọi điện thấy mặt người thân trên ứng dụng Zalo.",
+    "keywords": [
+      "goi video zalo",
+      "goi thay hinh",
+      "goi thay mat",
+      "goi dien cho con chau",
+      "goi zalo",
+      "video call"
+    ],
+    "steps": [
+      "Bác mở ứng dụng Zalo (biểu tượng hình vuông màu xanh dương có chữ \"Zalo\" màu trắng).",
+      "Bác bấm vào tên người thân mà bác muốn gọi trong danh sách tin nhắn (hoặc bấm vào chữ \"Tìm kiếm\" ở trên cùng rồi gõ tên con/cháu).",
+      "Khi đã vào trang nhắn tin của người đó, bác nhìn lên góc trên cùng bên phải màn hình sẽ thấy biểu tượng \"hình chiếc máy quay phim\" (nằm ngay bên cạnh hình chiếc điện thoại nghe gọi thường).",
+      "Bác bấm nhẹ 1 lần vào hình máy quay phim đó, rồi chờ chuông đổ để con cháu nghe máy ạ.",
+      "Khi đang nói chuyện: Nếu muốn xoay camera quay ra phía trước để cho con cháu xem đồ vật, bác bấm vào nút \"hình máy ảnh có hai mũi tên xoay vòng\". Khi nói chuyện xong, bác bấm vào \"nút hình tròn màu đỏ\" ở phía dưới để tắt máy."
+    ],
+    "importantNote": "Để gọi video hình rõ và không bị giật, bác nên bật Wi-Fi trước khi gọi. Gọi qua Wi-Fi trên Zalo hoàn toàn miễn phí ạ.",
+    "sourceName": "Trung tâm Trợ giúp Zalo chính thức",
+    "sourceUrl": "https://help.zalo.me",
+    "verifiedBy": "Ban kiểm duyệt Cháu Ngoan",
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "zalo-send-photo-voice",
+    "category": "dien_thoai",
+    "categoryLabel": "Điện thoại & Ứng dụng",
+    "title": "Cách gửi ảnh và gửi tin nhắn thoại (nói thay vì gõ) trên Zalo",
+    "summary": "Hướng dẫn gửi ảnh chụp hoặc ghi âm giọng nói cho con cháu trên Zalo.",
+    "keywords": [
+      "gui anh zalo",
+      "gui hinh zalo",
+      "gui tin nhan thoai",
+      "gui ghi am zalo",
+      "noi thay vi go",
+      "bam mic zalo"
+    ],
+    "steps": [
+      "Bác mở cuộc trò chuyện Zalo với người mà bác muốn gửi ảnh hoặc gửi lời nói.",
+      "Để gửi tin nhắn thoại (không cần gõ chữ): Bác nhìn xuống góc dưới bên phải ô nhập tin nhắn sẽ thấy biểu tượng \"hình cái micro\". Bác bấm vào đó -> màn hình hiện nút micro màu xanh to ở giữa -> bác bấm GIỮ ngón tay vào nút đó, nói chậm rãi điều muốn nhắn, nói xong thì thả tay ra là tin nhắn tự gửi đi ạ.",
+      "Nếu nói nhầm khi đang giữ tay: Bác kéo ngón tay sang biểu tượng thùng rác (nút Hủy) rồi mới thả tay, tin nhắn sẽ bị xóa không gửi đi.",
+      "Để gửi ảnh: Ở góc dưới bên phải ô nhập tin nhắn, bác bấm vào biểu tượng \"hình khung tranh có ngọn núi\" (nằm cạnh biểu tượng micro).",
+      "Danh sách ảnh trong máy sẽ hiện ra. Bác bấm chọn vào ô tròn góc trên của các bức ảnh muốn gửi, sau đó bấm nút \"Gửi\" (mũi tên màu xanh dương) ở góc dưới bên phải."
+    ],
+    "importantNote": "Khi muốn gửi ảnh thật rõ nét (như ảnh chữ trên đơn thuốc hoặc điều khiển), bác có thể tick thêm ô \"HD\" trước khi bấm Gửi ạ.",
+    "sourceName": "Trung tâm Trợ giúp Zalo chính thức",
+    "sourceUrl": "https://help.zalo.me",
+    "verifiedBy": "Ban kiểm duyệt Cháu Ngoan",
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "phone-wifi-4g",
+    "category": "dien_thoai",
+    "categoryLabel": "Điện thoại & Ứng dụng",
+    "title": "Cách bật/tắt Wi-Fi và mạng 4G khi điện thoại không vào được mạng",
+    "summary": "Cách kiểm tra và bật lại kết nối mạng Wi-Fi hoặc 4G trên điện thoại.",
+    "keywords": [
+      "bat wifi",
+      "tat wifi",
+      "khong vao duoc mang",
+      "mat mang",
+      "bat 4g",
+      "du lieu di dong",
+      "zalo khong gui duoc tin"
+    ],
+    "steps": [
+      "Bác mở biểu tượng \"Cài đặt\" (hình bánh răng màu xám) trên màn hình điện thoại.",
+      "Tìm dòng chữ \"Wi-Fi\" (trên Samsung thường nằm trong mục \"Kết nối\" -> \"Wi-Fi\").",
+      "Nếu công tắc bên cạnh chữ Wi-Fi đang màu xám (tắt), bác chạm nhẹ để gạt công tắc chuyển sang màu xanh (bật).",
+      "Chờ khoảng 3 đến 5 giây, máy sẽ tự kết nối vào mạng Wi-Fi nhà bác (hiện dấu tích hoặc chữ \"Đã kết nối\" dưới tên Wi-Fi).",
+      "Nếu đang ở ngoài đường không có Wi-Fi: Bác vào \"Cài đặt\" -> \"Di động\" (iPhone) hoặc \"Kết nối\" -> \"Sử dụng dữ liệu\" (Android) -> gạt bật \"Dữ liệu di động\" (4G/5G)."
+    ],
+    "importantNote": "Nếu công tắc Wi-Fi nhà bác đã bật màu xanh mà vẫn không vào được mạng, bác thử nhờ người nhà kiểm tra cục phát Wi-Fi trong nhà xem đèn có đang sáng xanh bình thường không nhé (tránh tự rút dây nếu không chắc dây nào).",
+    "sourceName": "Trung tâm Trợ giúp Google Android & Apple Support",
+    "sourceUrl": "https://support.google.com/android/answer/9075847?hl=vi",
+    "verifiedBy": "Ban kiểm duyệt Cháu Ngoan",
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "youtube-guide",
+    "category": "dien_thoai",
+    "categoryLabel": "Điện thoại & Ứng dụng",
+    "title": "Cách dùng YouTube để tìm bài hát, nghe tin tức và phóng to màn hình",
+    "summary": "Hướng dẫn tìm kiếm bằng giọng nói, chỉnh âm lượng và xem toàn màn hình trên YouTube.",
+    "keywords": [
+      "xem youtube",
+      "tim bai hat youtube",
+      "dung youtube",
+      "phong to man hinh youtube",
+      "tim kiem bang giong noi youtube",
+      "nghe nhac youtube"
+    ],
+    "steps": [
+      "Bác mở ứng dụng YouTube (biểu tượng hình chữ nhật màu đỏ có hình tam giác màu trắng ở giữa).",
+      "Để tìm bài hát hoặc chương trình bằng giọng nói (không cần gõ): Bác nhìn lên góc trên bên phải, bấm vào biểu tượng \"hình kính lúp\", sau đó bấm vào \"biểu tượng hình cái micro\" rồi đọc tên bài hát hoặc chương trình (ví dụ: \"Nhạc trữ tình bolero\" hoặc \"Thời sự VTV hôm nay\").",
+      "Bác bấm vào hình video muốn xem để mở lên.",
+      "Để phóng to hình ra hết màn hình cho dễ nhìn: Bác chạm nhẹ 1 lần vào giữa video, rồi bấm vào biểu tượng \"hình ô vuông nét đứt\" ở góc dưới bên phải khung video. Xoay ngang điện thoại ra bác sẽ thấy hình rất to ạ.",
+      "Để chỉnh tiếng to nhỏ: Bác bấm hai nút cứng dài nằm ở cạnh bên thân điện thoại (nút trên là tăng tiếng, nút dưới là giảm tiếng)."
+    ],
+    "importantNote": "Khi xem YouTube, thỉnh thoảng sẽ có quảng cáo hiện lên. Bác chờ 5 giây rồi bấm nút \"Bỏ qua quảng cáo\" ở góc dưới bên phải video — tuyệt đối không bấm vào các quảng cáo bán thuốc \"chữa khỏi hẳn bệnh\" trên YouTube bác nhé!",
+    "sourceName": "Trung tâm Trợ giúp YouTube (Google)",
+    "sourceUrl": "https://support.google.com/youtube?hl=vi",
+    "verifiedBy": "Ban kiểm duyệt Cháu Ngoan",
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "phone-camera-gallery",
+    "category": "dien_thoai",
+    "categoryLabel": "Điện thoại & Ứng dụng",
+    "title": "Cách chụp ảnh và xem lại ảnh đã chụp trên điện thoại",
+    "summary": "Hướng dẫn chụp ảnh rõ nét không bị mờ và mở thư viện ảnh xem lại.",
+    "keywords": [
+      "chup anh",
+      "chup hinh",
+      "xem lai anh",
+      "thu vien anh",
+      "camera dien thoai",
+      "anh bi mo"
+    ],
+    "steps": [
+      "Bác mở biểu tượng \"Máy ảnh\" (hoặc \"Camera\", có hình chiếc máy chụp ảnh).",
+      "Hướng mặt sau điện thoại vào vật hoặc người bác muốn chụp. Giữ điện thoại bằng cả hai tay cho khỏi rung và đứng ở chỗ đủ ánh sáng.",
+      "Bác chạm nhẹ ngón tay 1 lần vào chỗ vật cần chụp trên màn hình để máy lấy nét cho rõ chữ/rõ mặt.",
+      "Bấm vào \"nút hình tròn lớn màu trắng\" ở phía dưới giữa màn hình để chụp.",
+      "Để xem lại ảnh vừa chụp: Bác bấm vào \"ô ảnh vuông nhỏ\" ngay góc dưới bên trái nút chụp, hoặc ra màn hình chính mở ứng dụng \"Ảnh\" / \"Bộ sưu tập\" (Thư viện)."
+    ],
+    "importantNote": "Nếu bác chụp chữ trên đơn thuốc hay điều khiển để gửi cho cháu xem, bác nhớ giữ chắc tay khoảng 2 giây trước khi bấm chụp để ảnh không bị nhòe nhé.",
+    "sourceName": "Trung tâm Hỗ trợ Apple & Google Android",
+    "sourceUrl": "https://support.apple.com/vi-vn/guide/iphone/iph263472f78/ios",
+    "verifiedBy": "Ban kiểm duyệt Cháu Ngoan",
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "phone-storage-safe",
+    "category": "dien_thoai",
+    "categoryLabel": "Điện thoại & Ứng dụng",
+    "title": "Cách xử lý điện thoại báo đầy bộ nhớ hoặc chạy chậm (an toàn, không mất ảnh)",
+    "summary": "Cách dọn rác nhẹ nhàng mà không xóa nhầm ảnh gia đình hay cài app lạ.",
+    "keywords": [
+      "day bo nho",
+      "dien thoai cham",
+      "dien thoai lag",
+      "don rac dien thoai",
+      "khong tai duoc anh",
+      "bo nho day"
+    ],
+    "steps": [
+      "Bước an toàn nhất để máy chạy mượt lại là tắt máy rồi bật lại (Khởi động lại): Bác bấm giữ nút nguồn ở cạnh máy vài giây, chọn \"Khởi động lại\" (hoặc \"Tắt nguồn\" rồi chờ 10 giây bật lại).",
+      "Dọn bộ nhớ đệm trong Zalo (không mất tin nhắn quan trọng): Mở Zalo -> bấm \"Cá nhân\" (góc dưới phải) -> chọn \"Dữ liệu trên máy\" (hoặc vào hình bánh răng -> \"Quản lý dữ liệu và bộ nhớ\") -> bấm \"Xóa bộ nhớ đệm\".",
+      "Xóa ảnh trong mục \"Đã xóa gần đây\" / \"Thùng rác\" của Thư viện ảnh nếu trước đó bác đã xóa ảnh cũ nhưng máy chưa giải phóng dung lượng.",
+      "Đóng các ứng dụng đang mở thừa để máy đỡ nóng và đỡ chậm.",
+      "Nếu máy vẫn báo đầy bộ nhớ, bác nhờ con cháu sao lưu ảnh/video cũ lên máy tính hoặc đám mây trước rồi hãy xóa bớt video dài ạ."
+    ],
+    "importantNote": "CẢNH BÁO QUAN TRỌNG: Tuyệt đối KHÔNG bấm vào các bảng quảng cáo ghi \"Điện thoại của bạn có virus, bấm vào đây để dọn dẹp\" hay tải các ứng dụng \"Dọn rác tăng tốc\" lạ trên mạng vì đó thường là quảng cáo lừa đảo hoặc làm máy chậm hơn.",
+    "sourceName": "Trung tâm Trợ giúp Zalo & Google Android",
+    "sourceUrl": "https://support.google.com/android/answer/7431795?hl=vi",
+    "verifiedBy": "Ban kiểm duyệt Cháu Ngoan",
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "appliance-aircon",
+    "category": "dien_tu",
+    "categoryLabel": "Đồ điện tử gia dụng",
+    "title": "Cách sử dụng điều hòa (máy lạnh) đúng cách, tốt cho sức khỏe người cao tuổi",
+    "summary": "Giải thích các nút cơ bản trên điều khiển điều hòa và mức nhiệt độ an toàn, tiết kiệm điện.",
+    "keywords": [
+      "dung dieu hoa",
+      "bat dieu hoa",
+      "may lanh",
+      "nut cool",
+      "nut dry",
+      "dieu khien dieu hoa",
+      "nhiet do dieu hoa"
+    ],
+    "steps": [
+      "Bác hướng đầu điều khiển về phía máy điều hòa trên tường rồi bấm nút \"ON/OFF\" (hoặc nút nguồn màu đỏ/vàng có hình vòng tròn có vạch dọc) để bật máy.",
+      "Bấm nút \"MODE\" (Chế độ) nhiều lần cho đến khi trên màn hình nhỏ của điều khiển hiện chữ \"COOL\" hoặc biểu tượng \"hình bông tuyết\" (chế độ làm mát). Tránh để nhầm chữ \"HEAT\" (sưởi nóng) vào mùa hè hoặc \"FAN\" (chỉ thổi gió không mát).",
+      "Chỉnh nhiệt độ bằng hai nút mũi tên Lên (▲ tăng nhiệt độ, ấm hơn) và Xuống (▼ giảm nhiệt độ, mát hơn). Với người lớn tuổi, nhiệt độ dễ chịu và tốt cho sức khỏe thường khoảng 26°C đến 28°C (không nên để quá lạnh dưới 24°C dễ gây đau khớp hoặc cảm lạnh).",
+      "Nếu muốn ngủ đêm êm ái không bị lạnh về sáng: Bác bấm nút \"SLEEP\" (hoặc hình mặt trăng) nếu điều khiển có nút này.",
+      "Nếu trời quá nồm ẩm (mùa xuân miền Bắc): Bác có thể bấm \"MODE\" sang chữ \"DRY\" (biểu tượng hình giọt nước) khoảng 1-2 tiếng để hút ẩm cho khô ráo nhà."
+    ],
+    "importantNote": "Mỗi hãng điều hòa (Daikin, Panasonic, LG, Casper...) có vị trí nút hơi khác nhau. Nếu bác chưa thấy nút giống cháu mô tả, bác cứ chụp ảnh cái điều khiển gửi lên đây, cháu nhìn trực tiếp và chỉ đúng vị trí nút cho bác ạ! Ngoài ra, nên đặt thêm 1 chậu nước hoặc uống đủ nước khi nằm điều hòa cho đỡ khô họng.",
+    "sourceName": "Tập đoàn Điện lực Việt Nam (EVN) & Hướng dẫn an toàn sử dụng điều hòa",
+    "sourceUrl": "https://www.evn.com.vn",
+    "verifiedBy": "Ban kiểm duyệt Cháu Ngoan",
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "appliance-washing-machine",
+    "category": "dien_tu",
+    "categoryLabel": "Đồ điện tử gia dụng",
+    "title": "Cách sử dụng máy giặt cơ bản (cửa trên và cửa ngang)",
+    "summary": "Các bước giặt quần áo thông thường an toàn, tránh lỗi và bảo vệ máy.",
+    "keywords": [
+      "dung may giat",
+      "bat may giat",
+      "giat quan ao",
+      "may giat cua ngang",
+      "may giat cua tren",
+      "cho nuoc giat"
+    ],
+    "steps": [
+      "Kiểm tra túi quần, túi áo xem có sót tiền, chìa khóa, bật lửa hay giấy ăn không rồi mới cho quần áo vào lồng giặt (chỉ cho khoảng 2/3 lồng để giặt sạch và máy không bị rung lắc mạnh).",
+      "Cho nước giặt/bột giặt và nước xả vải vào đúng ngăn khay (ngăn chính thường lớn hơn cho nước giặt; ngăn nhỏ có hình bông hoa là cho nước xả vải). Đóng kín cửa máy giặt.",
+      "Bấm nút \"Nguồn\" (Power - hình vòng tròn có vạch dọc) để bật máy.",
+      "Chọn chế độ giặt thông thường: Thường máy tự chọn sẵn chế độ \"Giặt thường\" / \"Normal\" / \"Cotton\" / \"Hằng ngày\". Nếu không cần giặt đặc biệt, bác giữ nguyên chế độ này là được ạ.",
+      "Bấm nút \"Khởi động / Tạm dừng\" (Start/Pause - hình tam giác và hai gạch dọc) để máy bắt đầu giặt. Khi giặt xong máy sẽ kêu tít tít báo hiệu."
+    ],
+    "importantNote": "Lưu ý an toàn: Với máy giặt cửa ngang, khi máy đang chạy hoặc vừa mới dừng 1-2 phút, cửa có khóa an toàn nên bác tuyệt đối không cố giật mạnh tay nắm kẻo gãy chốt — chờ nghe tiếng \"tách\" mở khóa rồi hãy mở nhé. Nếu bảng nút nhà bác ghi toàn tiếng Anh, bác chụp ảnh bảng điều khiển gửi cháu dịch và chỉ từng nút ạ.",
+    "sourceName": "Hướng dẫn sử dụng thiết bị gia dụng chuẩn an toàn (Electrolux / LG / Panasonic)",
+    "sourceUrl": "https://www.electrolux.vn/ho-tro/",
+    "verifiedBy": "Ban kiểm duyệt Cháu Ngoan",
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "appliance-rice-cooker",
+    "category": "dien_tu",
+    "categoryLabel": "Đồ điện tử gia dụng",
+    "title": "Cách sử dụng nồi cơm điện tử (nấu cơm, nấu cháo, giữ ấm)",
+    "summary": "Hướng dẫn các nút thông dụng trên nồi cơm điện tử an toàn, cơm chín dẻo.",
+    "keywords": [
+      "noi com dien",
+      "noi com dien tu",
+      "nau com",
+      "nau chao bang noi com",
+      "nut cook",
+      "nut warm",
+      "nut menu noi com"
+    ],
+    "steps": [
+      "Vo gạo sạch, đong nước vừa đủ theo vạch chia bên trong lòng nồi. Dùng khăn khô lau sạch nước bên ngoài đáy lòng nồi trước khi đặt vào thân nồi (rất quan trọng để tránh hỏng mâm nhiệt và an toàn điện).",
+      "Đóng nắp nồi chắc chắn cho đến khi nghe tiếng \"tách\", rồi cắm phích điện (tay phải khô ráo khi cắm điện bác nhé).",
+      "Nếu muốn nấu cơm thường: Bác bấm nút \"Menu\" (Chế độ) cho mũi tên/đèn chỉ vào chữ \"Nấu thường\" / \"White Rice\" / \"Cook\" / \"Regular\". Nếu muốn nấu cháo: bấm \"Menu\" đến chữ \"Cháo\" / \"Porridge\" / \"Congee\".",
+      "Sau khi chọn đúng chế độ, bác bấm nút \"Nấu\" / \"Start\" / \"Cook\" (thường là nút to nhất trên bảng điều khiển) để nồi bắt đầu nấu.",
+      "Khi cơm chín, nồi sẽ kêu báo hiệu và tự chuyển sang đèn \"Giữ ấm\" (Keep Warm). Bác nên để cơm ủ thêm khoảng 10 phút rồi hãy mở nắp xới cơm sẽ dẻo ngon hơn. Nút \"Hủy / Tắt\" (Cancel/Off) dùng khi muốn dừng chế độ đang chọn."
+    ],
+    "importantNote": "Khi mở nắp nồi cơm điện tử, bác nhớ để mặt và tay tránh xa lỗ thoát hơi nước nóng trên nắp để khỏi bị bỏng hơi ạ. Nếu bảng nồi cơm nhà bác ghi tiếng Anh, tiếng Nhật hoặc tiếng Hàn, bác chụp ảnh gửi cháu dịch chi tiết từng nút nhé!",
+    "sourceName": "Hướng dẫn sử dụng nồi cơm điện tử (Panasonic / Cuckoo / Sharp)",
+    "sourceUrl": "https://www.panasonic.com/vn/support.html",
+    "verifiedBy": "Ban kiểm duyệt Cháu Ngoan",
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "appliance-induction-cooktop",
+    "category": "dien_tu",
+    "categoryLabel": "Đồ điện tử gia dụng",
+    "title": "Cách sử dụng bếp từ an toàn cho người cao tuổi",
+    "summary": "Hướng dẫn bật bếp, chỉnh nhiệt độ, khóa an toàn và tắt bếp từ đúng cách.",
+    "keywords": [
+      "bep tu",
+      "dung bep tu",
+      "bat bep tu",
+      "bep tu bao loi e0",
+      "khoa tre em bep tu",
+      "tat bep tu"
+    ],
+    "steps": [
+      "Đặt nồi có đáy nhiễm từ (nồi inox/gang dùng cho bếp từ, đã lau khô đáy) vào chính giữa vòng tròn trên mặt bếp.",
+      "Chạm nhẹ ngón tay vào nút \"Nguồn\" (ON/OFF - hình vòng tròn có vạch dọc) để bật bếp.",
+      "Chọn mức công suất/nhiệt độ bằng nút dấu cộng (+) để tăng lửa hoặc dấu trừ (-) để giảm lửa. (Một số bếp có thanh trượt kéo nhẹ sang phải để tăng, sang trái để giảm).",
+      "Nếu bếp kêu tít tít và hiện chữ \"E0\" hoặc hình gạch ngang: Thường là do chưa đặt nồi, nồi đặt lệch vòng tròn, hoặc nồi không phải nồi đáy từ.",
+      "Khi nấu xong: Bác chỉ bấm nút \"Nguồn\" (ON/OFF) trên mặt bếp để tắt, KHÔNG rút phích cắm điện hay tắt aptomat ngay lập tức. Hãy chờ khoảng 5-10 phút cho quạt tản nhiệt bên dưới bếp ngừng quay hẳn rồi mới ngắt điện tổng (nếu muốn ngắt)."
+    ],
+    "importantNote": "An toàn rất quan trọng: Sau khi nấu xong mặt kính chỗ vừa đặt nồi vẫn rất nóng do nhiệt từ đáy nồi truyền xuống, bác không chạm tay vào nhé. Ngoài ra, nếu bếp có đèn hình \"ổ khóa\" (Khóa trẻ em / Lock) đang sáng nên bấm các nút khác không ăn, bác chạm GIỮ vào hình ổ khóa khoảng 3 giây để mở khóa ạ.",
+    "sourceName": "Hướng dẫn an toàn sử dụng bếp điện từ (EVN / Sunhouse / Bosch)",
+    "sourceUrl": "https://www.evn.com.vn",
+    "verifiedBy": "Ban kiểm duyệt Cháu Ngoan",
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "appliance-smart-tv",
+    "category": "dien_tu",
+    "categoryLabel": "Đồ điện tử gia dụng",
+    "title": "Cách dùng Tivi thông minh (xem thời sự, mở YouTube, xử lý màn hình mất tín hiệu)",
+    "summary": "Hướng dẫn các thao tác hay dùng trên điều khiển Tivi và cách xử lý khi bấm nhầm nút nguồn vào.",
+    "keywords": [
+      "dung tivi",
+      "mo tivi",
+      "tivi mat tin hieu",
+      "man hinh den tivi",
+      "chuyen kenh tivi",
+      "mo youtube tren tivi",
+      "nut hdmi",
+      "nut source",
+      "nut input"
+    ],
+    "steps": [
+      "Bật/tắt Tivi bằng nút nguồn màu đỏ (hình vòng tròn có vạch dọc) ở góc trên cùng của điều khiển.",
+      "Để mở màn hình chính chọn YouTube hoặc ứng dụng xem truyền hình (như VTVGo, FPT Play, VieON): Bác bấm nút \"hình ngôi nhà\" (Home) ở giữa điều khiển.",
+      "Dùng 4 nút mũi tên Lên / Xuống / Trái / Phải xung quanh nút tròn giữa để di chuyển khung sáng đến mục muốn xem, rồi bấm nút \"OK\" (nút tròn ở chính giữa) để mở.",
+      "Để quay lại màn hình trước đó: Bác bấm nút mũi tên cong quay ngược lại (Back / Return).",
+      "Nếu màn hình Tivi đột nhiên báo \"Không có tín hiệu\" / \"No Signal\" (thường do bấm nhầm chuyển cổng): Bác tìm trên điều khiển nút ghi \"SOURCE\" hoặc \"INPUT\" (biểu tượng hình ô chữ nhật có mũi tên chỉ vào), bấm vào đó rồi dùng mũi tên chọn lại \"TV\" hoặc cổng \"HDMI 1 / HDMI 2\" (nơi cắm đầu thu nhà bác) rồi bấm OK ạ."
+    ],
+    "importantNote": "Nếu Tivi nhà bác có 2 cái điều khiển (1 của Tivi, 1 của đầu thu truyền hình), bác cứ chụp ảnh hai chiếc điều khiển gửi cho cháu, cháu sẽ khoanh rõ chiếc nào để bật Tivi và chiếc nào để chuyển kênh cho bác đỡ nhầm nhé.",
+    "sourceName": "Trung tâm Hỗ trợ chính hãng Sony / Samsung / LG Việt Nam",
+    "sourceUrl": "https://www.sony.com.vn/electronics/support",
+    "verifiedBy": "Ban kiểm duyệt Cháu Ngoan",
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "health-blood-pressure-monitor",
+    "category": "dien_tu",
+    "categoryLabel": "Đồ điện tử & Sức khỏe",
+    "title": "Cách đo huyết áp tại nhà bằng máy đo điện tử đúng chuẩn",
+    "summary": "Các bước đo huyết áp chính xác theo khuyến cáo y khoa, tránh sai lệch chỉ số.",
+    "keywords": [
+      "do huyet ap",
+      "may do huyet ap",
+      "cach do huyet ap dung",
+      "huyet ap dien tu",
+      "xem chi so huyet ap"
+    ],
+    "steps": [
+      "Trước khi đo, bác ngồi nghỉ yên tĩnh khoảng 5 phút, không vừa mới đi lại nhanh, không uống trà đặc, cà phê hay hút thuốc trong vòng 30 phút trước đó, và đi vệ sinh trước nếu cần.",
+      "Ngồi thẳng lưng tựa vào ghế, hai bàn chân đặt phẳng trên sàn nhà (không vắt chéo chân). Đặt cánh tay lên bàn sao cho vị trí quấn vòng bít ngang bằng với tim.",
+      "Quấn vòng bít máy đo vào bắp tay trần (hoặc tay áo mỏng, không xắn tay áo bó chặt) cách nếp gấp khuỷu tay khoảng 2-3 cm, vừa khít sao cho còn nhét lọt 1-2 ngón tay.",
+      "Bấm nút \"START\" (Khởi động) trên máy. Trong lúc máy bơm hơi và xả hơi, bác giữ yên cánh tay, thở đều và không nói chuyện.",
+      "Ghi lại 3 chỉ số hiện trên màn hình vào sổ theo dõi (và ngày giờ đo): Huyết áp tâm thu (SYS - số trên), Huyết áp tâm trương (DIA - số dưới), và Nhịp tim (PULSE)."
+    ],
+    "importantNote": "Theo khuyến cáo của Bộ Y tế và Hội Tim mạch: Nếu đo thấy huyết áp tăng rất cao (ví dụ từ 180/120 mmHg trở lên) hoặc kèm đau đầu dữ dội, tức ngực, khó thở, chóng mặt, tê yếu tay chân — bác cần báo ngay cho người thân và liên hệ cơ sở y tế/gọi 115 ngay lập tức. Không tự ý tăng giảm liều thuốc huyết áp khi chưa hỏi bác sĩ ạ.",
+    "sourceName": "Bộ Y tế Việt Nam & Báo Sức khỏe & Đời sống",
+    "sourceUrl": "https://suckhoedoisong.vn",
+    "verifiedBy": "Ban kiểm duyệt Cháu Ngoan",
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "food-soft-porridge",
+    "category": "mon_an",
+    "categoryLabel": "Món ăn & Dinh dưỡng",
+    "title": "Cách nấu cháo thịt bằm cà rốt mềm ngọt, dễ tiêu cho người cao tuổi",
+    "summary": "Món cháo ấm bụng, mềm dễ nhai, đủ đạm và chất xơ, nêm nhạt tốt cho huyết áp.",
+    "keywords": [
+      "nau chao",
+      "chao thit bam",
+      "mon an de tieu",
+      "mon an cho nguoi gia",
+      "chao ca rot",
+      "hom nay an gi"
+    ],
+    "steps": [
+      "Chuẩn bị cho 2 bát cháo: 1/2 bát con gạo tẻ (trộn thêm 1 thìa gạo nếp cho sánh), 100g thịt nạc vai băm nhỏ, 1/2 củ cà rốt thái hạt lựu thật nhỏ, ít hành lá, gừng thái chỉ và gia vị nhạt.",
+      "Vo sạch gạo, ngâm khoảng 20 phút cho hạt gạo mềm nhanh nhừ. Cho gạo vào nồi cùng khoảng 6-7 bát nước (tỉ lệ 1 gạo : 8-10 nước tùy thích đặc hay loãng), đun sôi rồi hạ lửa nhỏ ninh nhừ khoảng 30-40 phút.",
+      "Ướp thịt băm với chút xíu hạt nêm (hoặc nước mắm nhạt) và ít đầu hành băm. Xào sơ thịt với 1 thìa cà phê dầu thực vật cho thơm và tơi (không để cháy).",
+      "Khi cháo bắt đầu nở mềm, bác cho cà rốt thái hạt lựu vào ninh thêm 10 phút cho cà rốt thật mềm, sau đó trút thịt băm vào khuấy đều đun sôi nhẹ lại 3-5 phút.",
+      "Nêm nếm vừa miệng nhưng giữ vị nhạt (tốt cho tim mạch và thận), tắt bếp rồi rắc ít hành lá và gừng sợi ăn khi còn ấm nóng ạ."
+    ],
+    "importantNote": "Bác có thể đổi thịt băm sang cá hồi, cá lóc gỡ thật kỹ xương, hoặc trứng gà/đậu hũ non để đổi bữa cho đỡ ngán mà vẫn rất dễ tiêu hóa nhé.",
+    "sourceName": "Khuyến nghị chế biến món mềm, giảm muối — Viện Dinh dưỡng Quốc gia",
+    "sourceUrl": "https://viendinhduong.vn",
+    "verifiedBy": "Ban kiểm duyệt Cháu Ngoan",
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "food-pumpkin-soup",
+    "category": "mon_an",
+    "categoryLabel": "Món ăn & Dinh dưỡng",
+    "title": "Cách nấu canh bí đỏ thịt bằm mềm ngọt, bổ dưỡng",
+    "summary": "Món canh quen thuộc, dễ nấu, giàu vitamin A và chất xơ tốt cho mắt và tiêu hóa.",
+    "keywords": [
+      "canh bi do",
+      "nau canh bi do",
+      "mon canh ngon",
+      "canh cho nguoi cao tuoi",
+      "nau canh gi ngon"
+    ],
+    "steps": [
+      "Chuẩn bị: 300g bí đỏ gọt vỏ bỏ ruột rửa sạch thái miếng vừa ăn (thái mỏng hơn chút cho nhanh mềm), 100g thịt nạc băm, hành tím băm, rau mùi/ngò gai và hành lá.",
+      "Ướp thịt băm với 1/2 thìa cà phê nước mắm và chút hành tím băm trong 10 phút.",
+      "Cho 1 thìa cà phê dầu ăn vào nồi, phi thơm hành tím rồi cho thịt băm vào đảo tơi cho săn lại (hoặc viên thành từng viên nhỏ dễ gắp).",
+      "Đổ khoảng 700ml - 1 lít nước vào nồi, đun sôi và hớt bọt cho nước canh trong. Cho bí đỏ vào nấu lửa vừa khoảng 10-12 phút đến khi lấy đũa xiên qua miếng bí thấy mềm bở.",
+      "Nêm gia vị nhạt vừa ăn, tắt bếp, thêm hành lá và rau mùi thái nhỏ là dùng được ngay ạ."
+    ],
+    "importantNote": "Nếu bác đang bị tiểu đường, bác vẫn ăn được bí đỏ nhưng nên ăn lượng vừa phải (khoảng 1 bát con) kết hợp nhiều rau xanh lá như rau cải, rau ngót, mồng tơi và hỏi thêm bác sĩ dinh dưỡng nếu cần kiêng kỹ ạ.",
+    "sourceName": "Viện Dinh dưỡng Quốc gia Việt Nam",
+    "sourceUrl": "https://viendinhduong.vn",
+    "verifiedBy": "Ban kiểm duyệt Cháu Ngoan",
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "food-healthy-elderly-principles",
+    "category": "mon_an",
+    "categoryLabel": "Món ăn & Dinh dưỡng",
+    "title": "Nguyên tắc ăn uống lành mạnh cho người cao tuổi",
+    "summary": "Các lưu ý dinh dưỡng đã được Viện Dinh dưỡng Quốc gia và Bộ Y tế khuyến nghị.",
+    "keywords": [
+      "an uong lanh manh",
+      "dinh duong nguoi cao tuoi",
+      "nguoi gia nen an gi",
+      "an gi tot cho suc khoe",
+      "giam muoi",
+      "uong bao nhieu nuoc"
+    ],
+    "steps": [
+      "Chia nhỏ bữa ăn: Nên ăn 3 bữa chính và có thể thêm 1-2 bữa phụ nhẹ (như sữa ít đường, sữa chua, trái cây mềm) để dạ dày tiêu hóa nhẹ nhàng, không ăn quá no nhất là buổi tối.",
+      "Giảm mặn, giảm đường, giảm dầu mỡ: Theo khuyến cáo của WHO và Bộ Y tế, lượng muối ăn mỗi ngày nên dưới 5 gam (chưa tới 1 thìa cà phê gạt, tính cả nước mắm, hạt nêm, dưa cà muối) để bảo vệ huyết áp và tim mạch.",
+      "Ưu tiên cá, đậu phụ, thịt nạc và nhiều rau xanh: Nên ăn cá ít nhất 2-3 bữa/tuần, chế biến dạng hấp, luộc, kho nhạt, nấu canh mềm thay vì chiên rán ngập dầu.",
+      "Uống đủ nước đều trong ngày: Người lớn tuổi thường ít có cảm giác khát hơn người trẻ, nên uống từng ngụm nhỏ nước ấm rải đều trong ngày (hạn chế uống nhiều sát giờ ngủ để đỡ phải dậy đi tiểu đêm).",
+      "Ăn chín, uống sôi, không ăn thức ăn đã để quá lâu trong tủ lạnh hoặc có mùi lạ."
+    ],
+    "importantNote": "Nếu bác có bệnh lý nền đặc biệt như suy thận, tiểu đường, gout hay suy tim, chế độ ăn (lượng nước, lượng đạm, loại rau quả) cần tuân theo đúng hướng dẫn riêng của bác sĩ điều trị bác nhé.",
+    "sourceName": "Viện Dinh dưỡng Quốc gia & Tổ chức Y tế Thế giới (WHO)",
+    "sourceUrl": "https://viendinhduong.vn",
+    "verifiedBy": "Ban kiểm duyệt Cháu Ngoan",
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "safety-scam-recognition",
+    "category": "an_toan",
+    "categoryLabel": "An toàn & Phòng chống lừa đảo",
+    "title": "Cách nhận biết và phòng tránh cuộc gọi, tin nhắn lừa đảo trên Zalo và điện thoại",
+    "summary": "Các chiêu lừa đảo nhắm vào người cao tuổi thường gặp nhất theo cảnh báo của Bộ Công an và Cục An toàn thông tin.",
+    "keywords": [
+      "lua dao",
+      "phong chong lua dao",
+      "cuoc goi la",
+      "cong an goi",
+      "trung thuong",
+      "ma otp",
+      "link la zalo",
+      "vneid gia"
+    ],
+    "steps": [
+      "Cơ quan Công an, Viện Kiểm sát, Tòa án KHÔNG BAO GIỜ gọi điện hoặc gọi video Zalo để đe dọa, yêu cầu \"chuyển tiền vào tài khoản tạm giữ để chứng minh trong sạch\" hay gửi lệnh bắt qua Zalo. Gặp cuộc gọi này bác tắt máy ngay lập tức ạ.",
+      "Tuyệt đối KHÔNG đọc mã OTP (dãy 4-6 chữ số gửi về tin nhắn điện thoại), mật khẩu ngân hàng hay số căn cước cho bất kỳ ai qua điện thoại.",
+      "KHÔNG bấm vào đường link lạ gửi qua tin nhắn/Zalo (như báo \"trúng thưởng\", \"nhận quà tri ân\", \"cập nhật VNeID / tiền điện / lương hưu gấp\") và KHÔNG cài ứng dụng ngoài cửa hàng CH Play (Android) hoặc App Store (iPhone).",
+      "Nếu có người nhắn tin Zalo dùng tên/ảnh của con cháu hỏi mượn tiền gấp: Bác hãy gọi điện thoại thường (hoặc gọi video hỏi chuyện gia đình) để xác nhận đúng là con cháu thật, tuyệt đối không chuyển khoản vội.",
+      "Bất cứ khi nào thấy tin nhắn hay cuộc gọi làm bác lo lắng, giục làm gấp -> bác cứ dừng lại, chụp ảnh màn hình gửi lên đây cho cháu xem hoặc gọi hỏi ngay người nhà ạ."
+    ],
+    "importantNote": "Nguyên tắc vàng để nhớ: \"Không sợ hãi — Không vội chuyển tiền — Không bấm link lạ — Gọi hỏi người thân trước\".",
+    "sourceName": "Cổng Không gian mạng Quốc gia (Cục An toàn thông tin) & Bộ Công an",
+    "sourceUrl": "https://khonggianmang.vn",
+    "verifiedBy": "Ban kiểm duyệt Cháu Ngoan",
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "factcheck-stop-medicine-rumor",
+    "category": "kiem_chung",
+    "categoryLabel": "Kiểm chứng tin đồn sức khỏe",
+    "title": "Có nên bỏ thuốc huyết áp, tiểu đường để uống lá cây hay mẹo trên mạng không?",
+    "summary": "Kiểm chứng thông tin sai sự thật nguy hiểm thường lan truyền trên mạng xã hội.",
+    "keywords": [
+      "bo thuoc huyet ap",
+      "uong la cay chua tieu duong",
+      "chua dut diem huyet ap",
+      "meo dan gian chua tieu duong",
+      "ngung thuoc tay",
+      "uong nuoc chanh chua benh"
+    ],
+    "steps": [
+      "KHÔNG ĐƯỢC tự ý bỏ thuốc bác sĩ đã kê (đặc biệt là thuốc huyết áp, tiểu đường, tim mạch) để chuyển sang uống lá cây, thuốc nam không rõ nguồn gốc hay các bài thuốc truyền miệng trên mạng.",
+      "Theo cảnh báo từ Bộ Y tế và các bệnh viện lớn (như Bệnh viện Bạch Mai, Bệnh viện Nội tiết Trung ương): Việc tự ý ngưng thuốc huyết áp hoặc tiểu đường có thể khiến huyết áp tăng vọt, đường huyết rối loạn nặng, gây biến chứng đột quỵ, suy thận hoặc hôn mê rất nguy hiểm.",
+      "Các video quảng cáo \"uống nước chanh/tỏi/lá cây chữa khỏi hẳn tiểu đường, huyết áp, ung thư\" đều là thông tin CHƯA được khoa học chứng minh và thường là quảng cáo sai sự thật.",
+      "Nếu bác muốn dùng thêm thảo dược hoặc thực phẩm hỗ trợ nào, bác hãy mang tên hoặc vỏ hộp đến hỏi trực tiếp bác sĩ đang điều trị cho bác để đảm bảo không bị tương tác hại gan, hại thận ạ."
+    ],
+    "importantNote": "Cháu luôn ưu tiên sự an toàn của bác lên hàng đầu. Khi thấy bài chia sẻ chữa bệnh trên mạng nghe quá thần kỳ, bác đừng vội làm theo mà hãy hỏi bác sĩ hoặc gửi cho cháu kiểm tra nguồn chính thống giúp bác nhé.",
+    "sourceName": "Bộ Y tế Việt Nam & Báo Sức khỏe & Đời sống",
+    "sourceUrl": "https://suckhoedoisong.vn",
+    "verifiedBy": "Ban kiểm duyệt Cháu Ngoan",
+    "verifiedAt": "2026-12-16"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "appId": "vn.chaungoan.trolynguoicaotuoi",
+  "appName": "Cháu Ngoan",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0068ff"
+  },
+  "plugins": {
+    "Camera": {
+      "presentationStyle": "fullscreen"
+    }
+  }
+}

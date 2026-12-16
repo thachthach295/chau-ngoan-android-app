@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0068ff" />
+  <title>Cháu Ngoan — Trợ Lý Người Cao Tuổi</title>
+</head>
+<body data-font-size="large">
+  <div class="mobile-app">
+    <!-- Thanh trên cùng -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="oa-avatar">CN</div>
+        <div>
+          <div class="header-title">Cháu Ngoan <span class="badge-chip">✓ Kiểm chứng</span></div>
+          <div class="header-sub" id="header-sub">Hướng dẫn từng bước • Không bịa đặt</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <button type="button" id="btn-quick-font" class="icon-pill-btn" title="Đổi cỡ chữ">A+</button>
+        <button type="button" id="btn-reset" class="icon-pill-btn" title="Làm mới">🔄</button>
+      </div>
+    </header>
+
+    <!-- ================================================= -->
+    <!-- TAB 1: TRÒ CHUYỆN VỚI CHÁU NGOAN                   -->
+    <!-- ================================================= -->
+    <main id="view-chat" class="view active">
+      <div id="chat-messages" class="chat-messages" role="log" aria-live="polite"></div>
+
+      <!-- Khay xem trước ảnh trước khi gửi -->
+      <div id="image-preview-bar" class="image-preview-bar hidden">
+        <img id="preview-img" src="" alt="Ảnh bác vừa chụp" />
+        <div class="preview-info">
+          <div class="preview-title">📷 Ảnh đã sẵn sàng gửi</div>
+          <div class="preview-chips">
+            <button type="button" class="mini-chip" data-caption="Cháu chỉ rõ vị trí và màu sắc nút cần bấm giúp bác nhé">Chỉ nút bấm</button>
+            <button type="button" class="mini-chip" data-caption="Ảnh tin nhắn này có phải lừa đảo không cháu?">Kiểm tra lừa đảo</button>
+            <button type="button" class="mini-chip" data-caption="Đọc giúp bác chữ trong ảnh này, mờ thì báo bác chụp lại nhé">Đọc chữ</button>
+          </div>
+        </div>
+        <button type="button" id="btn-clear-preview" class="close-preview-btn">✕</button>
+      </div>
+
+      <!-- Thanh đang nghe giọng nói -->
+      <div id="voice-bar" class="voice-bar hidden">
+        <div class="pulse-dot"></div>
+        <div class="voice-bar-text">
+          <strong id="voice-title">Đang nghe bác nói...</strong>
+          <span id="voice-sub">Nói chậm rãi, xong bấm "Gửi lời nói"</span>
+        </div>
+        <button type="button" id="btn-voice-stop" class="voice-done-btn">Gửi</button>
+        <button type="button" id="btn-voice-cancel" class="voice-cancel-btn">Hủy</button>
+      </div>
+
+      <!-- Thanh công cụ nhập đa phương thức (Nói / Chụp ảnh / Chọn ảnh / Gõ) -->
+      <div class="composer">
+        <div class="media-row">
+          <button type="button" id="btn-mic" class="big-btn mic-btn">🎙️ Bấm để Nói</button>
+          <button type="button" id="btn-camera" class="big-btn cam-btn">📷 Chụp ảnh</button>
+          <button type="button" id="btn-gallery" class="big-btn gal-btn">🖼️ Chọn ảnh</button>
+          <!-- Dự phòng khi mở bằng trình duyệt web -->
+          <input id="fallback-camera-input" type="file" accept="image/*" capture="environment" class="sr-only" />
+          <input id="fallback-gallery-input" type="file" accept="image/*" class="sr-only" />
+        </div>
+
+        <form id="chat-form" class="input-row">
+          <textarea id="chat-input" rows="1" placeholder="Gõ câu hỏi hoặc bấm nút Nói / Chụp ảnh ở trên..."></textarea>
+          <button type="submit" id="btn-send" class="send-btn">Gửi</button>
+        </form>
+      </div>
+    </main>
+
+    <!-- ================================================= -->
+    <!-- TAB 2: KHO HƯỚNG DẪN ĐÃ KIỂM DUYỆT (1 CHẠM)        -->
+    <!-- ================================================= -->
+    <main id="view-guides" class="view">
+      <div class="scroll-page">
+        <div class="section-banner">
+          <h2>📚 Kho Hướng Dẫn Đã Kiểm Duyệt</h2>
+          <p>Bấm vào bất kỳ chủ đề nào để cháu hướng dẫn chậm rãi từng bước. Con cháu có thể thêm hướng dẫn đồ dùng riêng trong nhà!</p>
+          <button type="button" id="btn-add-guide" class="primary-btn full-width">+ Thêm hướng dẫn đồ dùng nhà mình</button>
+        </div>
+
+        <!-- Form thêm hướng dẫn gia đình -->
+        <form id="guide-form" class="card hidden">
+          <h3>Thêm bài hướng dẫn mới</h3>
+          <input type="hidden" id="g-id" />
+          <label class="field-label">Tiêu đề *</label>
+          <input id="g-title" class="text-input" required placeholder="VD: Cách mở Tivi phòng khách nhà mình" />
+
+          <label class="field-label">Chủ đề</label>
+          <select id="g-cat" class="text-input">
+            <option value="dien_thoai">Điện thoại & Ứng dụng</option>
+            <option value="dien_tu">Đồ điện tử gia dụng</option>
+            <option value="mon_an">Món ăn & Dinh dưỡng</option>
+            <option value="an_toan">An toàn & Chống lừa đảo</option>
+            <option value="kiem_chung">Kiểm chứng tin đồn</option>
+            <option value="khac">Đời sống hằng ngày</option>
+          </select>
+
+          <label class="field-label">Từ khóa bác hay hỏi (cách nhau dấu phẩy) *</label>
+          <input id="g-keywords" class="text-input" required placeholder="VD: mo tivi, xem thoi su, tivi phong khach" />
+
+          <label class="field-label">Các bước hướng dẫn (mỗi dòng 1 bước) *</label>
+          <textarea id="g-steps" class="text-input" rows="4" required placeholder="Cầm điều khiển màu đen...&#10;Bấm nút đỏ góc trên phải..."></textarea>
+
+          <label class="field-label">Lưu ý an toàn</label>
+          <input id="g-note" class="text-input" placeholder="Ghi chú nhỏ cho bác..." />
+
+          <label class="field-label">Nguồn kiểm duyệt</label>
+          <input id="g-source" class="text-input" value="Con cháu kiểm duyệt cho gia đình" />
+
+          <div class="btn-pair">
+            <button type="submit" class="primary-btn">Lưu bài</button>
+            <button type="button" id="btn-cancel-guide" class="secondary-btn">Hủy</button>
+          </div>
+        </form>
+
+        <div class="filter-bar">
+          <button type="button" class="filter-chip active" data-cat="all">Tất cả</button>
+          <button type="button" class="filter-chip" data-cat="dien_thoai">📱 Điện thoại</button>
+          <button type="button" class="filter-chip" data-cat="dien_tu">📺 Đồ điện tử</button>
+          <button type="button" class="filter-chip" data-cat="mon_an">🍲 Món ăn</button>
+          <button type="button" class="filter-chip" data-cat="an_toan">🛡️ Chống lừa đảo</button>
+        </div>
+
+        <div id="guides-list" class="guides-list"></div>
+      </div>
+    </main>
+
+    <!-- ================================================= -->
+    <!-- TAB 3: CÀI ĐẶT (CON CHÁU) & NHẬT KÝ KIỂM DUYỆT    -->
+    <!-- ================================================= -->
+    <main id="view-settings" class="view">
+      <div class="scroll-page">
+        <div class="card">
+          <h3>👁️ Cỡ chữ & Cách xưng hô cho ông/bà</h3>
+
+          <label class="field-label">Cỡ chữ hiển thị</label>
+          <select id="set-font" class="text-input">
+            <option value="medium">Vừa (16px)</option>
+            <option value="large">Lớn — Khuyên dùng (18px)</option>
+            <option value="xlarge">Rất lớn (21px)</option>
+            <option value="huge">Cực lớn (24px)</option>
+          </select>
+
+          <label class="field-label">Cháu xưng hô gọi là</label>
+          <select id="set-honorific" class="text-input">
+            <option value="bác">Bác</option>
+            <option value="ông">Ông</option>
+            <option value="bà">Bà</option>
+            <option value="cô">Cô</option>
+            <option value="chú">Chú</option>
+          </select>
+
+          <label class="field-label">Nhịp hướng dẫn</label>
+          <select id="set-pacing" class="text-input">
+            <option value="step_by_step">Chậm rãi từng bước một</option>
+            <option value="full">Hiện đủ tất cả các bước</option>
+          </select>
+
+          <label class="toggle-box">
+            <input type="checkbox" id="set-auto-tts" />
+            <span>🔊 Tự động đọc chậm câu trả lời cho bác nghe</span>
+          </label>
+
+          <label class="field-label">Chế độ nút Nói (Micro)</label>
+          <select id="set-mic-mode" class="text-input">
+            <option value="auto">Tự động (Có khóa Gemini thì ghi âm hiểu giọng vùng miền)</option>
+            <option value="device">Nhận diện giọng nói sẵn trên điện thoại (không cần khóa)</option>
+            <option value="record">Luôn ghi âm gửi Gemini Audio</option>
+          </select>
+        </div>
+
+        <div class="card">
+          <h3>🔑 Kết nối Gemini AI (Dành cho con cháu cài 1 lần)</h3>
+          <p class="helper-text">
+            Không cần khóa này app vẫn dùng được Kho kiến thức chuẩn, Thời tiết thật và Cảnh báo lừa đảo.
+            Nhập khóa miễn phí từ <strong>aistudio.google.com/apikey</strong> để mở thêm: <strong>Tìm kiếm Google kiểm chứng nguồn uy tín</strong>, <strong>Xem ảnh điều khiển/nhãn thuốc</strong> và <strong>Nghe ghi âm giọng địa phương</strong>.
+          </p>
+          <label class="field-label">Google Gemini API Key</label>
+          <input id="set-api-key" type="password" class="text-input" placeholder="AIza..." autocomplete="off" />
+
+          <div class="btn-pair">
+            <button type="button" id="btn-save-settings" class="primary-btn">💾 Lưu cài đặt</button>
+            <button type="button" id="btn-toggle-key" class="secondary-btn">👁️ Hiện/Ẩn khóa</button>
+          </div>
+          <div id="settings-saved-msg" class="saved-msg hidden">✓ Đã lưu cài đặt thành công ngay trên điện thoại!</div>
+        </div>
+
+        <div class="card">
+          <h3>🛡️ Nhật ký kiểm duyệt gần đây</h3>
+          <p class="helper-text">Giúp gia đình kiểm tra những câu ông/bà đã hỏi và xác nhận app luôn kiểm chứng nguồn uy tín.</p>
+          <div id="audit-list" class="audit-list"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Thanh điều hướng dưới cùng (3 nút to dễ bấm) -->
+    <nav class="bottom-nav" aria-label="Menu chính">
+      <button type="button" class="nav-item active" data-view="chat">
+        <span class="nav-icon">💬</span>
+        <span>Hỏi Cháu</span>
+      </button>
+      <button type="button" class="nav-item" data-view="guides">
+        <span class="nav-icon">📚</span>
+        <span>Hướng Dẫn</span>
+      </button>
+      <button type="button" class="nav-item" data-view="settings">
+        <span class="nav-icon">⚙️</span>
+        <span>Cài Đặt</span>
+      </button>
+    </nav>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
