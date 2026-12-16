@@ -20,6 +20,8 @@ import {
   startNativeSpeechRecognition,
   stopNativeSpeechRecognition,
 } from './native/deviceBridge.js';
+import { getVisualGuide } from './ui/visualGuides.js';
+import { annotatePhotoWithBox } from './ui/photoAnnotator.js';
 
 let pendingPhoto = null;
 let activeTtsBtn = null;
@@ -55,6 +57,28 @@ const btnCloseSettings = document.getElementById('btn-close-settings');
 const btnSaveSettings = document.getElementById('btn-save-settings');
 const btnResetChat = document.getElementById('btn-reset-chat');
 const savedToast = document.getElementById('saved-toast');
+
+// Hộp phóng to hình ảnh toàn màn hình
+const zoomModal = document.getElementById('zoom-modal');
+const zoomImg = document.getElementById('zoom-img');
+const zoomCaption = document.getElementById('zoom-caption');
+const btnCloseZoom = document.getElementById('btn-close-zoom');
+
+function openZoomModal(src, caption = '') {
+  zoomImg.src = src;
+  zoomCaption.textContent = caption;
+  zoomModal.classList.remove('hidden');
+}
+
+function closeZoomModal() {
+  zoomModal.classList.add('hidden');
+  zoomImg.src = '';
+}
+
+btnCloseZoom.addEventListener('click', closeZoomModal);
+zoomModal.addEventListener('click', (e) => {
+  if (e.target === zoomModal) closeZoomModal();
+});
 
 function applyFontSetting() {
   const s = getSettings();
@@ -177,6 +201,42 @@ function addBotBubble(data) {
   const bubble = document.createElement('div');
   bubble.className = 'msg-bubble';
 
+  // 1. Ảnh bác vừa chụp đã được KHOANH ĐỎ + MŨI TÊN CHỈ THẲNG VÀO NÚT
+  if (data.annotatedPhotoUrl) {
+    const wrap = document.createElement('div');
+    wrap.className = 'visual-card-wrap';
+    const img = document.createElement('img');
+    img.src = data.annotatedPhotoUrl;
+    img.alt = 'Ảnh đã khoanh đỏ nút cần bấm';
+    img.className = 'annotated-photo-img';
+    const hint = document.createElement('div');
+    hint.className = 'visual-zoom-hint';
+    hint.textContent = '🔍 Chạm vào ảnh để phóng to';
+    wrap.appendChild(img);
+    wrap.appendChild(hint);
+    wrap.addEventListener('click', () => openZoomModal(data.annotatedPhotoUrl, data.annotation?.label || 'Chỗ cháu khoanh đỏ'));
+    bubble.appendChild(wrap);
+  } else if (data.visualId) {
+    // 2. Hình minh họa trực quan có vòng tròn đỏ & mũi tên đỏ chỉ nút bấm
+    const guide = getVisualGuide(data.visualId);
+    if (guide) {
+      const svgDataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(guide.svg)}`;
+      const wrap = document.createElement('div');
+      wrap.className = 'visual-card-wrap';
+      const img = document.createElement('img');
+      img.src = svgDataUrl;
+      img.alt = guide.caption;
+      img.className = 'visual-card-img';
+      const hint = document.createElement('div');
+      hint.className = 'visual-zoom-hint';
+      hint.textContent = '🔍 Chạm vào hình để phóng to';
+      wrap.appendChild(img);
+      wrap.appendChild(hint);
+      wrap.addEventListener('click', () => openZoomModal(svgDataUrl, guide.caption));
+      bubble.appendChild(wrap);
+    }
+  }
+
   const textEl = document.createElement('div');
   renderFormattedText(textEl, data.reply || '');
   bubble.appendChild(textEl);
@@ -251,12 +311,24 @@ async function handleSendPhoto(photo, caption = '') {
   clearPendingPhoto();
   chatInput.value = '';
   autoResizeInput();
-  addTyping('Cháu đang xem kỹ bức ảnh...');
+  addTyping('Cháu đang xem kỹ ảnh để khoanh đỏ nút giúp bác...');
   const res = await processImageBase64({
     base64: photo.base64,
     mimeType: photo.mimeType,
     caption,
   });
+
+  if (res.annotation?.box2d) {
+    const annotatedUrl = await annotatePhotoWithBox(
+      photo.dataUrl,
+      res.annotation.box2d,
+      res.annotation.label || 'Bấm vào đây'
+    );
+    if (annotatedUrl) {
+      res.annotatedPhotoUrl = annotatedUrl;
+    }
+  }
+
   addBotBubble(res);
 }
 

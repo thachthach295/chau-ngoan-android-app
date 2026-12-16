@@ -91,6 +91,7 @@ export function checkSafetyGuardrails(userText = '', honorific = 'bác') {
         ].join('\n'),
         honorific
       ),
+      visualId: 'scam-warning-poster',
       sources: [
         { title: 'Cục An toàn thông tin', url: 'https://khonggianmang.vn', trustLevel: 'high' },
       ],

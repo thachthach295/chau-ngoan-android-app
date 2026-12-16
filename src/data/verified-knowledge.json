@@ -6,12 +6,12 @@
     "title": "Tăng cỡ chữ trên điện thoại",
     "keywords": ["tang co chu", "chu nho qua", "phong to chu", "chu to hon", "khong nhin ro chu", "chinh co chu dien thoai", "co chu zalo"],
     "steps": [
-      "Mở **Cài đặt** (hình bánh răng màu xám) trên màn hình điện thoại.",
-      "Kéo xuống bấm vào mục **Màn hình** (hoặc **Màn hình & Độ sáng**).",
-      "Bấm vào **Cỡ chữ** (hoặc **Cỡ chữ và kiểu chữ**).",
-      "Kéo chấm tròn trên thanh ngang sang **bên phải** cho đến khi thấy chữ to vừa mắt bác."
+      "Mở **Cài đặt** (hình bánh răng màu xám) trên màn hình.",
+      "Kéo xuống bấm mục **Màn hình** (hoặc **Màn hình & Độ sáng**).",
+      "Bấm vào **Cỡ chữ**, rồi kéo chấm tròn sang **bên phải** cho chữ to vừa mắt bác."
     ],
-    "importantNote": "Nếu máy bác nhìn hơi khác, bác chụp ảnh màn hình gửi cháu chỉ đúng chữ nhé.",
+    "stepVisuals": ["settings-icon", "settings-display-font", "font-slider"],
+    "importantNote": "Nếu máy bác nhìn khác, chụp ảnh màn hình gửi cháu khoanh đỏ cho bác nhé.",
     "sourceName": "Google Android & Apple Support",
     "sourceUrl": "https://support.google.com/accessibility/android/answer/11183305?hl=vi"
   },
@@ -22,11 +22,10 @@
     "title": "Gọi video (thấy hình) trên Zalo",
     "keywords": ["goi video zalo", "goi thay hinh", "goi thay mat", "goi dien cho con chau", "goi zalo", "video call"],
     "steps": [
-      "Mở ứng dụng **Zalo** (ô vuông màu xanh dương).",
-      "Bấm vào tên người thân bác muốn gọi trong danh sách tin nhắn.",
-      "Nhìn lên góc trên bên phải, bấm vào **hình chiếc máy quay phim** rồi chờ chuông đổ.",
-      "Nói chuyện xong, bác bấm vào **nút tròn màu đỏ** ở dưới để tắt máy."
+      "Mở **Zalo**, bấm vào tên người thân rồi bấm **hình máy quay phim** ở góc trên bên phải.",
+      "Nói chuyện xong, bác bấm **nút tròn màu đỏ** ở dưới để tắt máy."
     ],
+    "stepVisuals": ["zalo-video-btn", "zalo-hangup-btn"],
     "importantNote": "Gọi qua Wi-Fi trên Zalo hoàn toàn miễn phí ạ.",
     "sourceName": "Trợ giúp Zalo",
     "sourceUrl": "https://help.zalo.me"
@@ -35,14 +34,13 @@
     "id": "zalo-send-photo-voice",
     "category": "dien_thoai",
     "categoryLabel": "Zalo",
-    "title": "Gửi ảnh và tin nhắn thoại trên Zalo",
+    "title": "Gửi ảnh và lời nói trên Zalo",
     "keywords": ["gui anh zalo", "gui hinh zalo", "gui tin nhan thoai", "gui ghi am zalo", "noi thay vi go", "bam mic zalo"],
     "steps": [
-      "Mở khung nhắn tin Zalo với người thân bác muốn gửi.",
-      "**Gửi lời nói:** Bấm hình **micro** ở góc dưới phải → bấm **GIỮ** nút micro xanh ở giữa để nói → nói xong thả tay ra là tự gửi.",
-      "**Gửi ảnh:** Bấm hình **khung tranh có ngọn núi** ở góc dưới phải → chạm chọn ảnh → bấm nút **Gửi** (mũi tên xanh)."
+      "Mở khung chat Zalo với người thân: bấm giữ hình **Micro** để nói (thả tay là gửi), hoặc bấm hình **Khung tranh** để chọn ảnh rồi bấm **Gửi**."
     ],
-    "importantNote": "Nếu lỡ nói nhầm khi đang giữ tay, kéo ngón tay sang biểu tượng thùng rác để hủy ạ.",
+    "stepVisuals": ["zalo-mic-photo-bar"],
+    "importantNote": "Lỡ nói nhầm khi đang giữ tay, kéo ngón tay sang hình thùng rác để hủy ạ.",
     "sourceName": "Trợ giúp Zalo",
     "sourceUrl": "https://help.zalo.me"
   },
@@ -50,14 +48,14 @@
     "id": "phone-wifi-4g",
     "category": "dien_thoai",
     "categoryLabel": "Điện thoại",
-    "title": "Bật Wi-Fi / 4G khi mất mạng",
+    "title": "Bật Wi-Fi khi mất mạng",
     "keywords": ["bat wifi", "tat wifi", "khong vao duoc mang", "mat mang", "bat 4g", "du lieu di dong", "zalo khong gui duoc tin"],
     "steps": [
       "Mở **Cài đặt** (hình bánh răng màu xám).",
-      "Bấm vào mục **Wi-Fi** (máy Samsung thì vào **Kết nối → Wi-Fi**).",
-      "Gạt công tắc bên cạnh chữ Wi-Fi từ màu xám sang **màu xanh**, chờ 3–5 giây máy sẽ tự vào mạng nhà bác."
+      "Bấm vào **Wi-Fi** (Samsung: **Kết nối → Wi-Fi**), rồi gạt nút sang **màu xanh** là vào mạng được ạ."
     ],
-    "importantNote": "Nếu Wi-Fi đã xanh mà vẫn mất mạng, bác nhờ người nhà kiểm tra cục phát Wi-Fi trong nhà nhé.",
+    "stepVisuals": ["settings-icon", "settings-wifi"],
+    "importantNote": "Nếu Wi-Fi xanh mà vẫn mất mạng, nhờ người nhà xem lại cục phát Wi-Fi trong nhà nhé.",
     "sourceName": "Google Android & Apple Support",
     "sourceUrl": "https://support.google.com/android/answer/9075847?hl=vi"
   },
@@ -65,14 +63,14 @@
     "id": "youtube-guide",
     "category": "dien_thoai",
     "categoryLabel": "YouTube",
-    "title": "Tìm bài hát & xem YouTube",
+    "title": "Tìm bài hát trên YouTube",
     "keywords": ["xem youtube", "tim bai hat youtube", "dung youtube", "phong to man hinh youtube", "tim kiem bang giong noi youtube", "nghe nhac youtube"],
     "steps": [
-      "Mở ứng dụng **YouTube** (ô màu đỏ có hình tam giác trắng ở giữa).",
-      "Bấm hình **kính lúp** ở góc trên phải → bấm hình **micro** → đọc tên bài hát hoặc chương trình muốn xem.",
-      "Bấm vào video muốn xem. Muốn hình to hết màn hình, chạm nhẹ giữa video rồi bấm **hình ô vuông góc dưới phải** và xoay ngang máy."
+      "Mở **YouTube** (ô màu đỏ), bấm hình **Kính lúp** rồi bấm hình **Micro** ở góc trên phải để đọc tên bài hát.",
+      "Bấm vào video muốn xem. Muốn hình to hết màn hình, chạm giữa video rồi bấm **ô vuông góc dưới phải** và xoay ngang máy."
     ],
-    "importantNote": "Bác không bấm vào các quảng cáo bán thuốc \"chữa khỏi hẳn bệnh\" trên YouTube nhé.",
+    "stepVisuals": ["youtube-search-mic", "youtube-search-mic"],
+    "importantNote": "Không bấm quảng cáo bán thuốc \"chữa khỏi hẳn bệnh\" trên YouTube bác nhé.",
     "sourceName": "Trợ giúp YouTube",
     "sourceUrl": "https://support.google.com/youtube?hl=vi"
   },
@@ -83,10 +81,10 @@
     "title": "Chụp ảnh rõ nét & xem lại ảnh",
     "keywords": ["chup anh", "chup hinh", "xem lai anh", "thu vien anh", "camera dien thoai", "anh bi mo"],
     "steps": [
-      "Mở biểu tượng **Máy ảnh (Camera)** trên màn hình.",
-      "Giữ máy chắc bằng 2 tay ở chỗ đủ sáng, chạm nhẹ 1 lần lên màn hình để lấy nét rồi bấm **nút tròn trắng to** ở giữa dưới.",
-      "Xem lại ảnh bằng cách bấm vào **ô ảnh nhỏ góc dưới trái** hoặc mở mục **Bộ sưu tập / Ảnh**."
+      "Mở **Máy ảnh (Camera)**, giữ chắc bằng 2 tay chỗ đủ sáng rồi bấm **nút tròn trắng to** ở giữa dưới.",
+      "Xem lại ảnh bằng cách bấm **ô ảnh nhỏ góc dưới trái** hoặc mở mục **Bộ sưu tập / Ảnh**."
     ],
+    "stepVisuals": [null, null],
     "importantNote": "Chụp chữ nhỏ bác nhớ giữ chắc tay 2 giây cho khỏi nhòe nhé.",
     "sourceName": "Apple & Google Support",
     "sourceUrl": "https://support.apple.com/vi-vn/guide/iphone/iph263472f78/ios"
@@ -98,11 +96,11 @@
     "title": "Xử lý điện thoại chậm hoặc đầy bộ nhớ",
     "keywords": ["day bo nho", "dien thoai cham", "dien thoai lag", "don rac dien thoai", "khong tai duoc anh", "bo nho day"],
     "steps": [
-      "Trước tiên bác khởi động lại máy: bấm giữ nút nguồn ở cạnh máy vài giây → chọn **Khởi động lại**.",
-      "Dọn bộ nhớ đệm trong Zalo (không mất ảnh): mở **Zalo → Cá nhân** (góc dưới phải) → **Dữ liệu trên máy** → bấm **Xóa bộ nhớ đệm**.",
-      "Mở **Thư viện ảnh → Đã xóa gần đây (Thùng rác)** để dọn các ảnh cũ bác từng xóa."
+      "Bấm giữ nút nguồn cạnh máy vài giây → chọn **Khởi động lại** để máy chạy nhẹ hơn.",
+      "Mở **Zalo → Cá nhân** (góc dưới phải) → **Dữ liệu trên máy** → bấm **Xóa bộ nhớ đệm** (không mất ảnh)."
     ],
-    "importantNote": "Tuyệt đối KHÔNG tải các app quảng cáo \"Dọn rác / Diệt virus\" lạ trên mạng bác nhé.",
+    "stepVisuals": [null, null],
+    "importantNote": "Tuyệt đối KHÔNG tải app quảng cáo \"Dọn rác / Diệt virus\" lạ trên mạng ạ.",
     "sourceName": "Zalo & Google Android",
     "sourceUrl": "https://support.google.com/android/answer/7431795?hl=vi"
   },
@@ -110,15 +108,14 @@
     "id": "app-vssid-bhyt",
     "category": "dich_vu_cong",
     "categoryLabel": "Bảo hiểm xã hội",
-    "title": "Mở thẻ BHYT điện tử trên app VssID",
+    "title": "Mở thẻ BHYT điện tử trên VssID",
     "keywords": ["vssid", "bao hiem xa hoi", "app bao hiem xa hoi", "the bhyt dien tu", "mo the bao hiem y te", "dang nhap vssid", "bhxh so", "kham benh bang vssid"],
     "steps": [
-      "Mở ứng dụng **VssID** (ô vuông màu xanh dương có chữ VssID).",
-      "Đăng nhập bằng **Mã số BHXH** và mật khẩu — hoặc bấm **\"Đăng nhập bằng tài khoản định danh điện tử\"** để vào qua VNeID mức 2.",
-      "Ở màn hình chính, bấm vào mục **Thẻ BHYT**.",
-      "Bấm **Sử dụng thẻ** (hiện mã QR) hoặc **Hình ảnh thẻ** rồi đưa nhân viên y tế quét là khám được ạ."
+      "Mở app **VssID** (màu xanh dương) rồi đăng nhập bằng **Mã số BHXH** hoặc bấm nút **Đăng nhập bằng VNeID**.",
+      "Bấm mục **Thẻ BHYT** → bấm **Sử dụng thẻ** (hiện mã QR) rồi đưa bệnh viện quét ạ."
     ],
-    "importantNote": "Cần hỗ trợ VssID, bác gọi đúng tổng đài chính thức BHXH Việt Nam: **1900 9068** (nhánh 4).",
+    "stepVisuals": ["vssid-app-login", "vssid-bhyt-card"],
+    "importantNote": "Cần hỗ trợ VssID, bác gọi tổng đài chính thức BHXH: **1900 9068** (nhánh 4).",
     "sourceName": "Bảo hiểm Xã hội Việt Nam",
     "sourceUrl": "https://baohiemxahoi.gov.vn"
   },
@@ -126,15 +123,14 @@
     "id": "app-vssid-luong-huu-mat-khau",
     "category": "dich_vu_cong",
     "categoryLabel": "Bảo hiểm xã hội",
-    "title": "Xem lương hưu, quá trình BHXH & lấy lại mật khẩu VssID",
+    "title": "Xem lương hưu, BHXH & lấy lại mật khẩu VssID",
     "keywords": ["xem luong huu", "tra cuu bhxh", "qua trinh dong bhxh", "quen mat khau vssid", "lay lai mat khau vssid", "lich su kham benh vssid", "so kham chua benh", "tong dai bao hiem xa hoi"],
     "steps": [
-      "Mở và đăng nhập ứng dụng **VssID**.",
-      "Xem quá trình đóng: bấm **Quá trình tham gia**. Xem lương hưu/trợ cấp: bấm **Thông tin hưởng → Hằng tháng**.",
-      "Xem các lần đã khám BHYT: bấm **Sổ khám chữa bệnh**.",
-      "Nếu quên mật khẩu: ở màn hình đăng nhập bấm **Quên mật khẩu**, hoặc gọi tổng đài BHXH **1900 9068** (bấm nhánh 8)."
+      "Mở **VssID**, vào **Thông tin hưởng → Hằng tháng** (xem lương hưu) hoặc **Sổ khám chữa bệnh** (xem lịch sử khám).",
+      "Nếu quên mật khẩu: bấm **Quên mật khẩu** ở màn hình đăng nhập, hoặc gọi tổng đài **1900 9068** (bấm nhánh 8)."
     ],
-    "importantNote": "Không đọc mã OTP hay mật khẩu cho người lạ tự xưng cán bộ BHXH gọi điện bác nhé.",
+    "stepVisuals": ["vssid-luong-huu", "vssid-luong-huu"],
+    "importantNote": "Không đọc mã OTP cho người lạ tự xưng cán bộ BHXH bác nhé.",
     "sourceName": "Bảo hiểm Xã hội Việt Nam",
     "sourceUrl": "https://baohiemxahoi.gov.vn"
   },
@@ -145,12 +141,11 @@
     "title": "Mở Căn cước & Thẻ BHYT trên VNeID",
     "keywords": ["vneid", "dung vneid", "mo the bhyt tren vneid", "can cuoc dien tu", "vi giay to vneid", "dinh danh dien tu"],
     "steps": [
-      "Mở ứng dụng **VNeID** (nền đỏ có hình Quốc huy) rồi đăng nhập.",
-      "Bấm vào mục **Ví giấy tờ** ở thanh menu phía dưới màn hình.",
-      "Chọn **Thẻ BHYT** (hoặc **Thẻ Căn cước**), rồi nhập mã **passcode 6 số** của bác.",
-      "Muốn xem mặt thẻ BHYT, bấm dấu **ba chấm góc trên phải → Xem ảnh thẻ** để đưa nhân viên y tế."
+      "Mở **VNeID** (nền đỏ), bấm **Ví giấy tờ** ở thanh dưới cùng → chọn **Thẻ BHYT** (hoặc **Căn cước**) rồi nhập 6 số passcode.",
+      "Bấm dấu **ba chấm góc trên phải → Xem ảnh thẻ** để đưa nhân viên y tế kiểm tra."
     ],
-    "importantNote": "Chỉ tải VNeID trên CH Play/App Store, tuyệt đối không bấm link cài VNeID gửi qua Zalo ạ.",
+    "stepVisuals": ["vneid-vi-giay-to", "vneid-vi-giay-to"],
+    "importantNote": "Chỉ tải VNeID trên CH Play / App Store, không bấm link cài VNeID qua Zalo ạ.",
     "sourceName": "Bộ Công an & Dịch vụ công Quốc gia",
     "sourceUrl": "https://bocongan.gov.vn"
   },
@@ -161,11 +156,11 @@
     "title": "Đi khám BHYT bằng Căn cước gắn chip",
     "keywords": ["kham bhyt bang cccd", "can cuoc cong dan kham benh", "quen the bhyt", "mat the bhyt giay", "kiem tra han the bhyt"],
     "steps": [
-      "Bác chỉ cần mang thẻ **CCCD gắn chip** đến quầy tiếp đón của bệnh viện/trạm y tế.",
-      "Đưa CCCD cho nhân viên y tế quét mã QR trên góc thẻ để kiểm tra thông tin BHYT thay cho thẻ giấy.",
-      "Nếu hệ thống báo chưa đồng bộ, bác mở thêm thẻ trên **VssID / VNeID** hoặc gọi tổng đài **1900 9068** để cập nhật ạ."
+      "Bác mang thẻ **CCCD gắn chip** đến quầy tiếp đón bệnh viện để nhân viên quét mã QR thay thẻ BHYT giấy.",
+      "Nếu báo chưa đồng bộ, bác mở thêm thẻ trên **VssID / VNeID** hoặc gọi **1900 9068** để cập nhật."
     ],
-    "importantNote": "Khám bằng CCCD gắn chip được áp dụng toàn quốc ạ.",
+    "stepVisuals": ["vssid-bhyt-card", "vssid-luong-huu"],
+    "importantNote": "Khám bằng CCCD gắn chip áp dụng trên toàn quốc ạ.",
     "sourceName": "Bảo hiểm Xã hội Việt Nam",
     "sourceUrl": "https://baohiemxahoi.gov.vn"
   },
@@ -173,14 +168,14 @@
     "id": "appliance-aircon",
     "category": "dien_tu",
     "categoryLabel": "Đồ điện tử",
-    "title": "Cách bật điều hòa tốt cho sức khỏe",
+    "title": "Cách bật điều hòa mát dịu",
     "keywords": ["dung dieu hoa", "bat dieu hoa", "may lanh", "nut cool", "nut dry", "dieu khien dieu hoa", "nhiet do dieu hoa"],
     "steps": [
-      "Hướng điều khiển lên máy, bấm nút **ON/OFF** (nút nguồn màu đỏ/vàng) để bật.",
-      "Bấm nút **MODE** cho đến khi màn hình hiện chữ **COOL** hoặc hình **bông tuyết** (làm mát).",
-      "Bấm mũi tên **▲ / ▼** chỉnh nhiệt độ về khoảng **26°C – 28°C** cho mát dịu và đỡ đau khớp."
+      "Hướng điều khiển lên máy, bấm nút **ON/OFF** (màu đỏ/vàng) để bật.",
+      "Bấm nút **MODE** chọn **COOL (❄ bông tuyết)**, rồi bấm **▲ / ▼** chỉnh **26°C – 28°C** cho dễ chịu."
     ],
-    "importantNote": "Nếu điều khiển nhà bác khác, bác chụp ảnh điều khiển gửi cháu chỉ đúng nút nhé.",
+    "stepVisuals": ["aircon-power", "aircon-cool-temp"],
+    "importantNote": "Điều khiển nhà bác nhìn khác thì cứ chụp ảnh gửi lên cháu khoanh đỏ đúng nút nhé.",
     "sourceName": "Tập đoàn Điện lực Việt Nam (EVN)",
     "sourceUrl": "https://www.evn.com.vn"
   },
@@ -191,11 +186,11 @@
     "title": "Cách dùng máy giặt cơ bản",
     "keywords": ["dung may giat", "bat may giat", "giat quan ao", "may giat cua ngang", "may giat cua tren", "cho nuoc giat"],
     "steps": [
-      "Kiểm tra túi áo quần cho hết đồ sót, bỏ quần áo vào lồng (chỉ khoảng 2/3 lồng), đổ nước giặt vào ngăn chính rồi đóng kín cửa.",
-      "Bấm nút **Nguồn (Power)** hình vòng tròn có vạch dọc để mở máy.",
-      "Giữ chế độ **Giặt thường (Normal/Cotton)** máy tự chọn sẵn, rồi bấm **Khởi động (Start/Pause)** là xong ạ."
+      "Cho quần áo (2/3 lồng) và nước giặt vào khay, đóng kín cửa.",
+      "Bấm **1. Nguồn (Power)** → rồi bấm **2. Khởi động (Start)** để máy tự giặt thường ạ."
     ],
-    "importantNote": "Máy cửa ngang vừa giặt xong bác chờ 1–2 phút hết khóa cửa rồi hãy mở, đừng giật mạnh nhé.",
+    "stepVisuals": ["washing-machine-panel", "washing-machine-panel"],
+    "importantNote": "Máy cửa ngang vừa giặt xong chờ 1–2 phút hết khóa rồi hãy mở cửa nhé.",
     "sourceName": "Hướng dẫn thiết bị gia dụng an toàn",
     "sourceUrl": "https://www.electrolux.vn/ho-tro/"
   },
@@ -206,10 +201,10 @@
     "title": "Cách dùng nồi cơm điện tử",
     "keywords": ["noi com dien", "noi com dien tu", "nau com", "nau chao bang noi com", "nut cook", "nut warm", "nut menu noi com"],
     "steps": [
-      "Vo gạo, đong nước rồi **lau thật khô đáy ngoài lòng nồi** trước khi đặt vào thân nồi và cắm điện (tay khô).",
-      "Bấm nút **Menu** chọn **Nấu thường (Cook / White Rice)**, hoặc chọn **Cháo (Porridge)** nếu nấu cháo.",
-      "Bấm nút **Nấu / Start** (nút to nhất). Cơm chín nồi tự chuyển sang **Giữ ấm (Warm)**, để ủ 10 phút rồi mở nắp ạ."
+      "Vo gạo, đong nước, **lau khô đáy ngoài lòng nồi** rồi đặt vào nồi và cắm điện.",
+      "Bấm **1. Menu** chọn Nấu thường (hoặc Cháo) → bấm nút to **2. Nấu (Start)** là xong ạ."
     ],
+    "stepVisuals": ["rice-cooker-panel", "rice-cooker-panel"],
     "importantNote": "Mở nắp nồi bác tránh mặt và tay khỏi lỗ hơi nóng nhé.",
     "sourceName": "Hướng dẫn Panasonic Việt Nam",
     "sourceUrl": "https://www.panasonic.com/vn/support.html"
@@ -221,11 +216,11 @@
     "title": "Cách dùng bếp từ an toàn",
     "keywords": ["bep tu", "dung bep tu", "bat bep tu", "bep tu bao loi e0", "khoa tre em bep tu", "tat bep tu"],
     "steps": [
-      "Đặt nồi đáy từ (đã lau khô đáy) vào giữa vòng tròn trên mặt bếp.",
-      "Chạm nút **Nguồn (ON/OFF)**, sau đó bấm dấu **(+)** để tăng lửa hoặc **(-)** để giảm lửa.",
-      "Nấu xong chỉ bấm nút **ON/OFF** để tắt, **chờ quạt gió ngừng quay hẳn (5–10 phút)** rồi mới rút điện tổng (nếu muốn)."
+      "Đặt nồi đáy từ vào giữa vòng tròn → bấm **ON/OFF** → chỉnh lửa bằng nút **(+)** / **(-)**.",
+      "Nấu xong chỉ bấm **ON/OFF** tắt bếp, chờ quạt ngừng quay hẳn (5–10 phút) rồi mới rút điện (nếu cần)."
     ],
-    "importantNote": "Nếu hiện **E0** là do chưa đúng nồi đáy từ; nếu sáng hình **ổ khóa**, chạm giữ hình ổ khóa 3 giây để mở khóa ạ.",
+    "stepVisuals": ["induction-cooktop", "induction-cooktop"],
+    "importantNote": "Báo **E0** là chưa đúng nồi đáy từ; bị khóa thì giữ hình **🔒 ổ khóa** 3 giây ạ.",
     "sourceName": "Tập đoàn Điện lực Việt Nam (EVN)",
     "sourceUrl": "https://www.evn.com.vn"
   },
@@ -233,14 +228,14 @@
     "id": "appliance-smart-tv",
     "category": "dien_tu",
     "categoryLabel": "Đồ điện tử",
-    "title": "Cách dùng Tivi & sửa màn hình mất tín hiệu",
+    "title": "Dùng Tivi & sửa màn hình mất tín hiệu",
     "keywords": ["dung tivi", "mo tivi", "tivi mat tin hieu", "man hinh den tivi", "chuyen kenh tivi", "mo youtube tren tivi", "nut hdmi", "nut source", "nut input"],
     "steps": [
-      "Bấm **nút nguồn màu đỏ** góc trên điều khiển để bật Tivi.",
-      "Muốn mở YouTube hay ứng dụng TV: bấm nút **hình ngôi nhà (Home)** → dùng 4 nút mũi tên di chuyển → bấm **OK** ở giữa.",
-      "Nếu Tivi báo **Không có tín hiệu (No Signal)**: bấm nút **SOURCE / INPUT** (ô chữ nhật có mũi tên) → chọn lại **TV** hoặc **HDMI 1 / HDMI 2** rồi bấm **OK**."
+      "Bấm **nút nguồn đỏ** để bật Tivi; bấm nút **🏠 Home (Ngôi nhà)** để mở YouTube hoặc kênh TV.",
+      "Nếu báo **Không có tín hiệu**: bấm nút **SOURCE / INPUT** rồi chọn lại **TV** hoặc **HDMI** và bấm **OK**."
     ],
-    "importantNote": "Nếu nhà có 2 điều khiển khó nhớ, bác chụp ảnh gửi cháu chỉ rõ từng cái nhé.",
+    "stepVisuals": ["tv-remote-home", "tv-remote-source"],
+    "importantNote": "Chụp ảnh điều khiển nhà bác gửi lên đây cháu khoanh đỏ đúng nút giúp bác nhé.",
     "sourceName": "Hỗ trợ Sony / Samsung / LG Việt Nam",
     "sourceUrl": "https://www.sony.com.vn/electronics/support"
   },
@@ -248,14 +243,13 @@
     "id": "health-blood-pressure-monitor",
     "category": "dien_tu",
     "categoryLabel": "Sức khỏe",
-    "title": "Cách đo huyết áp bằng máy điện tử đúng chuẩn",
+    "title": "Đo huyết áp tại nhà đúng chuẩn",
     "keywords": ["do huyet ap", "may do huyet ap", "cach do huyet ap dung", "huyet ap dien tu", "xem chi so huyet ap"],
     "steps": [
-      "Ngồi nghỉ yên 5 phút trước khi đo, không vừa uống trà đặc hay cà phê.",
-      "Ngồi thẳng lưng, hai chân đặt phẳng xuống sàn (không vắt chéo chân), đặt tay lên bàn ngang tầm tim.",
-      "Quấn vòng bít vào bắp tay trần cách khuỷu tay 2–3 cm, bấm **START** và giữ yên, không nói chuyện đến khi máy đo xong."
+      "Ngồi nghỉ 5 phút, ngồi thẳng lưng, 2 chân phẳng sàn, đặt bắp tay quấn vòng bít **ngang tầm tim**, bấm **START** và giữ yên."
     ],
-    "importantNote": "Nếu huyết áp lên rất cao (từ 180/120) kèm đau đầu/tức ngực, bác báo người nhà và gọi **115** ngay nhé.",
+    "stepVisuals": ["blood-pressure-posture"],
+    "importantNote": "Huyết áp từ 180/120 kèm đau đầu/tức ngực, bác gọi người nhà và **115** ngay nhé.",
     "sourceName": "Bộ Y tế Việt Nam",
     "sourceUrl": "https://suckhoedoisong.vn"
   },
@@ -263,14 +257,15 @@
     "id": "food-soft-porridge",
     "category": "mon_an",
     "categoryLabel": "Món ăn",
-    "title": "Nấu cháo thịt bằm cà rốt mềm dễ tiêu",
+    "title": "Nấu cháo thịt bằm cà rốt dễ tiêu",
     "keywords": ["nau chao", "chao thit bam", "mon an de tieu", "mon an cho nguoi gia", "chao ca rot", "hom nay an gi"],
     "steps": [
-      "Chuẩn bị: 1/2 bát gạo tẻ, 100g thịt nạc băm, 1/2 củ cà rốt thái hạt lựu nhỏ, ít hành lá và gừng sợi.",
-      "Vo gạo ngâm 20 phút, cho 6–7 bát nước đun sôi rồi hạ lửa nhỏ ninh nhừ khoảng 30 phút.",
-      "Xào sơ thịt băm với chút gia vị nhạt cho tơi. Cho cà rốt vào nồi cháo ninh mềm 10 phút, trút thịt vào đun thêm 3 phút, rắc hành gừng ăn nóng ạ."
+      "Chuẩn bị: 1/2 bát gạo tẻ, 100g thịt nạc băm, 1/2 củ cà rốt thái hạt lựu nhỏ, ít hành gừng.",
+      "Vo gạo ngâm 20 phút rồi ninh với 6–7 bát nước lửa nhỏ 30 phút cho nhừ.",
+      "Xào sơ thịt băm cho tơi. Thả cà rốt ninh mềm 10 phút, trút thịt vào đun sôi lại 3 phút, nêm nhạt và ăn ấm ạ."
     ],
-    "importantNote": "Bác nêm hơi nhạt một chút cho tốt huyết áp và tim mạch nhé.",
+    "stepVisuals": [null, null, null],
+    "importantNote": "Nêm hơi nhạt một chút cho tốt huyết áp bác nhé.",
     "sourceName": "Viện Dinh dưỡng Quốc gia",
     "sourceUrl": "https://viendinhduong.vn"
   },
@@ -281,11 +276,12 @@
     "title": "Nấu canh bí đỏ thịt bằm mềm ngọt",
     "keywords": ["canh bi do", "nau canh bi do", "mon canh ngon", "canh cho nguoi cao tuoi", "nau canh gi ngon"],
     "steps": [
-      "Chuẩn bị: 300g bí đỏ thái miếng mỏng cho nhanh mềm, 100g thịt nạc băm, ít hành tím và rau mùi.",
-      "Phi thơm hành tím với 1 thìa nhỏ dầu ăn, đảo tơi thịt băm rồi đổ khoảng 800ml nước đun sôi, hớt bọt.",
-      "Thả bí đỏ vào nấu 10–12 phút đến khi mềm bở, nêm nhạt vừa ăn rồi thêm hành, rau mùi là xong ạ."
+      "Chuẩn bị: 300g bí đỏ thái miếng mỏng, 100g thịt nạc băm, ít hành tím và rau mùi.",
+      "Phi thơm hành tím, đảo săn thịt băm rồi đổ 800ml nước đun sôi, hớt bọt.",
+      "Thả bí đỏ nấu 10–12 phút cho mềm bở, nêm nhạt vừa ăn rồi thêm hành mùi là xong ạ."
     ],
-    "importantNote": "Nếu bác bị tiểu đường thì ăn lượng bí đỏ vừa phải kèm thêm rau xanh lá nhé.",
+    "stepVisuals": [null, null, null],
+    "importantNote": "Nếu bác tiểu đường thì ăn lượng bí đỏ vừa phải kèm rau xanh lá nhé.",
     "sourceName": "Viện Dinh dưỡng Quốc gia",
     "sourceUrl": "https://viendinhduong.vn"
   },
@@ -293,14 +289,15 @@
     "id": "food-healthy-elderly-principles",
     "category": "mon_an",
     "categoryLabel": "Dinh dưỡng",
-    "title": "Nguyên tắc ăn uống tốt cho người cao tuổi",
+    "title": "Ăn uống tốt cho người cao tuổi",
     "keywords": ["an uong lanh manh", "dinh duong nguoi cao tuoi", "nguoi gia nen an gi", "an gi tot cho suc khoe", "giam muoi", "uong bao nhieu nuoc"],
     "steps": [
-      "Chia nhỏ bữa, không ăn quá no nhất là buổi tối.",
-      "Ăn nhạt (dưới 5g muối/ngày), giảm đồ chiên rán nhiều dầu mỡ và đường.",
-      "Ưu tiên cá (2–3 bữa/tuần), đậu phụ, rau xanh mềm và uống từng ngụm nước ấm đều trong ngày."
+      "Chia nhỏ bữa, tối không ăn quá no.",
+      "Ăn nhạt (dưới 5g muối/ngày), bớt đồ chiên rán nhiều dầu mỡ.",
+      "Ưu tiên cá, đậu phụ, rau xanh mềm và uống từng ngụm nước ấm đều trong ngày."
     ],
-    "importantNote": "Nếu bác có bệnh thận, tiểu đường hay tim mạch thì ăn theo dặn dò riêng của bác sĩ nhé.",
+    "stepVisuals": [null, null, null],
+    "importantNote": "Có bệnh thận, tiểu đường hay tim mạch thì ăn theo dặn dò riêng của bác sĩ nhé.",
     "sourceName": "Viện Dinh dưỡng Quốc gia & WHO",
     "sourceUrl": "https://viendinhduong.vn"
   },
@@ -308,14 +305,15 @@
     "id": "safety-scam-recognition",
     "category": "an_toan",
     "categoryLabel": "Chống lừa đảo",
-    "title": "Cách tránh lừa đảo qua điện thoại & Zalo",
+    "title": "Phòng tránh lừa đảo điện thoại & Zalo",
     "keywords": ["lua dao", "phong chong lua dao", "cuoc goi la", "cong an goi", "trung thuong", "ma otp", "link la zalo", "vneid gia"],
     "steps": [
-      "Công an, Tòa án, Viện kiểm sát **không bao giờ** gọi điện hay nhắn Zalo yêu cầu chuyển tiền xác minh — gặp là tắt máy ngay.",
-      "Tuyệt đối **không đọc mã OTP**, mật khẩu ngân hàng và **không bấm link lạ** cài app ngoài CH Play.",
-      "Có người nhắn mượn tiền gấp (kể cả giống nick con cháu) → gọi điện thoại thường kiểm tra lại ngay ạ."
+      "Công an, Tòa án, BHXH **không bao giờ** gọi điện hay nhắn Zalo đòi chuyển tiền — gặp là tắt máy ngay.",
+      "Tuyệt đối **không đọc mã OTP**, mật khẩu và **không bấm link lạ**.",
+      "Có người nhắn mượn tiền gấp → gọi điện thoại thường hỏi lại con cháu ngay ạ."
     ],
-    "importantNote": "Gặp tin nhắn lạ làm bác lo lắng, cứ chụp ảnh gửi cháu xem giúp nhé.",
+    "stepVisuals": ["scam-warning-poster"],
+    "importantNote": "Thấy tin nhắn lạ bác cứ chụp ảnh gửi cháu kiểm tra giúp nhé.",
     "sourceName": "Cục An toàn thông tin & Bộ Công an",
     "sourceUrl": "https://khonggianmang.vn"
   },
@@ -323,14 +321,15 @@
     "id": "factcheck-stop-medicine-rumor",
     "category": "kiem_chung",
     "categoryLabel": "Kiểm chứng sức khỏe",
-    "title": "Không bỏ thuốc huyết áp, tiểu đường theo mẹo trên mạng",
+    "title": "Không bỏ thuốc theo mẹo trên mạng",
     "keywords": ["bo thuoc huyet ap", "uong la cay chua tieu duong", "chua dut diem huyet ap", "meo dan gian chua tieu duong", "ngung thuoc tay", "uong nuoc chanh chua benh"],
     "steps": [
-      "**Tuyệt đối không tự ý bỏ thuốc** bác sĩ đã kê để uống lá cây hay mẹo truyền miệng trên mạng.",
-      "Ngưng thuốc huyết áp/tiểu đường đột ngột rất dễ gây tai biến, đột quỵ hoặc tăng đường huyết nguy hiểm.",
-      "Các video quảng cáo \"uống nước chanh/tỏi/lá cây chữa khỏi hẳn bệnh\" đều **chưa được khoa học chứng minh**."
+      "**Tuyệt đối không tự ý bỏ thuốc** bác sĩ kê để uống lá cây hay mẹo trên mạng.",
+      "Ngưng thuốc huyết áp/tiểu đường đột ngột rất dễ gây đột quỵ hoặc biến chứng nặng.",
+      "Video quảng cáo \"uống nước chanh/lá cây chữa khỏi hẳn bệnh\" đều **chưa có cơ sở khoa học**."
     ],
-    "importantNote": "Muốn uống thêm thảo dược gì, bác nhớ hỏi ý kiến bác sĩ đang điều trị cho bác trước nhé.",
+    "stepVisuals": [null],
+    "importantNote": "Muốn uống thêm gì, bác hỏi trực tiếp bác sĩ đang điều trị cho bác nhé.",
     "sourceName": "Bộ Y tế Việt Nam",
     "sourceUrl": "https://suckhoedoisong.vn"
   }

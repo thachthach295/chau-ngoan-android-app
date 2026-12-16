@@ -57,6 +57,13 @@
       <button type="submit" id="btn-send" class="send-btn" aria-label="Gửi tin nhắn" title="Gửi">➤</button>
     </form>
 
+    <!-- Hộp phóng to hình minh họa / ảnh khoanh đỏ toàn màn hình cho bác nhìn rõ -->
+    <div id="zoom-modal" class="zoom-backdrop hidden" role="dialog" aria-modal="true" aria-label="Phóng to hình ảnh">
+      <button type="button" id="btn-close-zoom" class="zoom-close-btn">✕ Đóng</button>
+      <img id="zoom-img" src="" alt="Hình hướng dẫn phóng to" />
+      <div id="zoom-caption" class="zoom-caption"></div>
+    </div>
+
     <!-- Hộp Cài đặt gọn (ẩn hoàn toàn, chỉ mở khi con cháu bấm ⚙️) -->
     <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Cài đặt">
       <div class="modal-sheet">

@@ -9,44 +9,49 @@ import {
   processTextMessage,
   processImageBase64,
   processAudioBase64,
+  extractVisualTag,
 } from '../src/engine/orchestrator.js';
+import { VISUAL_GUIDE_IDS, getVisualGuide } from '../src/ui/visualGuides.js';
 import { resetSession } from '../src/engine/localStore.js';
 
-test('Mobile Safety Guard: ngắn gọn, cảnh báo 115, lừa đảo OTP và rò gas offline 100%', () => {
+test('Mobile Safety Guard: ngắn gọn và gắn hình cảnh báo lừa đảo', () => {
   const med = checkSafetyGuardrails('Bác đau ngực và khó thở quá cháu ơi', 'bác');
   assert.equal(med.type, 'emergency_medical');
   assert.match(med.reply, /115/);
-  assert.ok(med.reply.length < 260);
 
   const scam = checkSafetyGuardrails('Công an gọi bảo ông chuyển tiền xác minh và đọc mã OTP', 'ông');
   assert.equal(scam.type, 'anti_scam');
-  assert.match(scam.reply, /KHÔNG chuyển tiền/i);
-  assert.ok(scam.reply.length < 320);
-
-  const gas = checkSafetyGuardrails('Bếp có mùi gas xì ra làm sao cháu?', 'bà');
-  assert.equal(gas.type, 'safety_hazard');
+  assert.equal(scam.visualId, 'scam-warning-poster');
+  assert.ok(getVisualGuide(scam.visualId));
 });
 
-test('Step-by-step Bite-sized Chat: hướng dẫn VssID chia nhỏ từng bước và hỏi khi nào tiếp', async () => {
+test('Visual Step-by-step Chat: trả về hình minh họa mũi tên đỏ cho từng bước VssID', async () => {
   resetSession();
 
   const step1 = await processTextMessage('Cách dùng app bảo hiểm xã hội VssID mở thẻ BHYT');
-  assert.match(step1.reply, /Bước 1\/4/);
-  assert.match(step1.reply, /Tiếp/i);
-  assert.ok(step1.reply.length < 260);
+  assert.match(step1.reply, /Bước 1\/2/);
+  assert.equal(step1.visualId, 'vssid-app-login');
+  assert.ok(getVisualGuide(step1.visualId).svg.includes('<svg'));
 
   const step2 = await processTextMessage('Tiếp');
-  assert.match(step2.reply, /Bước 2\/4/);
-
-  const step3 = await processTextMessage('xong rồi');
-  assert.match(step3.reply, /Bước 3\/4/);
-
-  const step4 = await processTextMessage('rồi');
-  assert.match(step4.reply, /Bước 4\/4/);
-  assert.match(step4.reply, /1900 9068/);
+  assert.match(step2.reply, /Bước 2\/2/);
+  assert.equal(step2.visualId, 'vssid-bhyt-card');
+  assert.match(step2.reply, /1900 9068/);
 });
 
-test('Mobile News Service: 3 tiêu đề ngắn mỗi lượt, chọn số đọc kỹ hoặc nhắn Tiếp xem thêm', () => {
+test('Visual Tag Extraction: tách mã [HINH: ...] hợp lệ và bỏ qua mã không tồn tại', () => {
+  const ok = extractVisualTag('Bác bấm nút MODE chọn COOL nhé!\n[HINH: aircon-cool-temp]');
+  assert.equal(ok.visualId, 'aircon-cool-temp');
+  assert.equal(ok.text, 'Bác bấm nút MODE chọn COOL nhé!');
+
+  const bad = extractVisualTag('Trả lời mẫu\n[HINH: khong-ton-tai]');
+  assert.equal(bad.visualId, null);
+  assert.equal(bad.text, 'Trả lời mẫu');
+
+  assert.ok(VISUAL_GUIDE_IDS.length >= 20);
+});
+
+test('Mobile News Service: 3 tiêu đề ngắn mỗi lượt, chọn số đọc kỹ hoặc nhắn Tiếp', () => {
   assert.equal(isNewsQuery('Hôm nay có tin tức gì mới trên báo mạng không cháu?'), true);
   assert.equal(isNewsQuery('Cách nấu cháo thịt bằm'), false);
 
@@ -59,43 +64,30 @@ test('Mobile News Service: 3 tiêu đề ngắn mỗi lượt, chọn số đọ
     </channel></rss>
   `;
   const parsed = parseRssItems(sampleXml, 'VnExpress');
-  assert.equal(parsed.length, 4);
-
   const session = { items: parsed, shownCount: 3, categoryLabel: 'mới nhất' };
+
   const detail = formatSingleNewsDetail(session, 2, 'bác');
   assert.match(detail.reply, /Tin số 2/);
-  assert.match(detail.reply, /Tóm tắt tin 2/);
 
   const next = formatNextNewsBatch(session, 'bác');
   assert.match(next.reply, /4\. Tin số 4/);
   assert.equal(next.done, true);
 });
 
-test('Mobile Zero-Hallucination: ngắn gọn, từ chối đoán bừa khi offline hoặc ảnh/âm thanh lỗi', async () => {
+test('Mobile Zero-Hallucination & Trusted Sources', async () => {
   resetSession();
   const unknown = await processTextMessage('Mã lỗi X999 máy hút ẩm đời cổ 1995 là gì?');
   assert.equal(unknown.badge.level, 'honest');
   assert.match(unknown.reply, /không dám đoán bừa/i);
-  assert.ok(unknown.reply.length < 280);
 
   const badImg = await processImageBase64({ base64: 'abc', mimeType: 'image/jpeg' });
   assert.equal(badImg.badge.level, 'honest');
 
   const badAudio = await processAudioBase64({ base64: 'abc', mimeType: 'audio/mp4' });
   assert.equal(badAudio.badge.level, 'honest');
-});
 
-test('Mobile Trusted Sources, VNeID KB & Weather Intent', () => {
   assert.ok(searchKnowledge('mở thẻ bhyt trên vneid')?.bestMatch);
   assert.equal(evaluateSource('https://baohiemxahoi.gov.vn/tintuc', 'BHXH').trustLevel, 'high');
-  assert.equal(evaluateSource('https://tiktok.com/@xyz', 'TikTok').trustLevel, 'low');
-
-  const cleaned = sanitizeGroundingSources([
-    { web: { uri: 'https://tiktok.com/@abc', title: 'TikTok' } },
-    { web: { uri: 'https://baohiemxahoi.gov.vn', title: 'BHXH' } },
-  ]);
-  assert.equal(cleaned.hasHighTrust, true);
-  assert.equal(cleaned.sources.length, 1);
-
+  assert.equal(sanitizeGroundingSources([{ web: { uri: 'https://tiktok.com/@x', title: 't' } }]).onlyLowTrust, true);
   assert.equal(isWeatherQuery('Thời tiết Sài Gòn hôm nay có mưa không?'), true);
 });

@@ -162,14 +162,14 @@ export function formatKnowledgeStepByStep(entry, stepIndex = 0, honorific = 'bá
   const safeIndex = Math.max(0, Math.min(stepIndex, total - 1));
   const isFirst = safeIndex === 0;
   const isLast = safeIndex === total - 1;
+  const visualId = Array.isArray(entry.stepVisuals) ? entry.stepVisuals[safeIndex] || null : null;
 
   const lines = [];
-  if (isFirst) {
-    lines.push(`**${entry.title}** (${total} bước ngắn):`);
-    lines.push('');
+  if (isFirst && total > 1) {
+    lines.push(`**${entry.title}** (${total} bước):`);
   }
 
-  lines.push(`👉 **Bước ${safeIndex + 1}/${total}:** ${entry.steps[safeIndex]}`);
+  lines.push(total > 1 ? `👉 **Bước ${safeIndex + 1}/${total}:** ${entry.steps[safeIndex]}` : entry.steps[safeIndex]);
 
   if (isLast) {
     lines.push('', '✅ Xong rồi ạ!');
@@ -177,11 +177,12 @@ export function formatKnowledgeStepByStep(entry, stepIndex = 0, honorific = 'bá
       lines.push(`💡 ${entry.importantNote}`);
     }
   } else {
-    lines.push('', 'Bác làm xong chưa ạ? Xong thì nhắn **"Tiếp"** để cháu chỉ bước tiếp theo nhé!');
+    lines.push('', 'Bác làm xong chưa ạ? Xong thì nhắn **"Tiếp"** nhé!');
   }
 
   return {
     reply: applyHonorific(lines.join('\n'), honorific),
+    visualId,
     isLast,
     totalSteps: total,
     currentStep: safeIndex + 1,
@@ -189,6 +190,7 @@ export function formatKnowledgeStepByStep(entry, stepIndex = 0, honorific = 'bá
 }
 
 export function formatKnowledgeFull(entry, honorific = 'bác') {
+  const visualId = Array.isArray(entry.stepVisuals) ? entry.stepVisuals.find(Boolean) || null : null;
   const lines = [`**${entry.title}:**`, ''];
   entry.steps.forEach((step, idx) => {
     lines.push(`${idx + 1}. ${step}`);
@@ -198,5 +200,6 @@ export function formatKnowledgeFull(entry, honorific = 'bác') {
   }
   return {
     reply: applyHonorific(lines.join('\n'), honorific),
+    visualId,
   };
 }
