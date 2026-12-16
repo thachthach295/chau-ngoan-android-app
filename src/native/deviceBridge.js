@@ -26,18 +26,26 @@ export function cleanTextForSpeech(raw = '') {
 /**
  * Chụp ảnh bằng camera sau hoặc chọn ảnh từ thư viện điện thoại Android.
  */
-export async function pickOrCapturePhoto(source = 'camera') {
+export async function pickOrCapturePhoto(source = 'prompt') {
   if (isNativeAndroid()) {
+    const capSource =
+      source === 'camera'
+        ? CameraSource.Camera
+        : source === 'gallery'
+        ? CameraSource.Photos
+        : CameraSource.Prompt;
+
     const photo = await Camera.getPhoto({
       quality: 85,
       width: 1440,
       allowEditing: false,
       resultType: CameraResultType.Base64,
-      source: source === 'camera' ? CameraSource.Camera : CameraSource.Photos,
+      source: capSource,
       direction: CameraDirection.Rear,
-      promptLabelHeader: 'Chọn ảnh cho Cháu Ngoan xem',
-      promptLabelPhoto: 'Chọn từ thư viện ảnh',
+      promptLabelHeader: 'Gửi ảnh cho Cháu Ngoan',
+      promptLabelPhoto: 'Chọn ảnh có sẵn',
       promptLabelPicture: 'Chụp ảnh mới',
+      promptLabelCancel: 'Hủy',
     });
     const format = (photo.format || 'jpeg').toLowerCase();
     const mimeType = format === 'png' ? 'image/png' : format === 'webp' ? 'image/webp' : 'image/jpeg';
@@ -47,7 +55,7 @@ export async function pickOrCapturePhoto(source = 'camera') {
       dataUrl: `data:${mimeType};base64,${photo.base64String}`,
     };
   }
-  return null; // Trên trình duyệt desktop dùng <input type="file">
+  return null;
 }
 
 /**

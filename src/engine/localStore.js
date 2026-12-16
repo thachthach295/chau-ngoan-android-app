@@ -6,7 +6,7 @@ const DEFAULT_SETTINGS = {
   geminiApiKey: (typeof import.meta !== 'undefined' && import.meta.env?.VITE_GEMINI_API_KEY) || '',
   geminiModel: 'gemini-2.5-flash',
   honorific: 'bác',
-  pacingMode: 'step_by_step',
+  pacingMode: 'full',
   fontSize: 'large',
   autoTts: false,
   micMode: 'auto',

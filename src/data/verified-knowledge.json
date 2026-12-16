@@ -490,5 +490,116 @@
     "sourceUrl": "https://suckhoedoisong.vn",
     "verifiedBy": "Ban kiểm duyệt Cháu Ngoan",
     "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "app-vssid-bhyt",
+    "category": "dich_vu_cong",
+    "categoryLabel": "Bảo hiểm xã hội & Dịch vụ công",
+    "title": "Cách dùng ứng dụng VssID (Bảo hiểm xã hội số) để mở thẻ BHYT điện tử đi khám bệnh",
+    "summary": "Hướng dẫn đăng nhập VssID (bằng mã số BHXH hoặc tài khoản VNeID mức 2) và mở hình ảnh/mã QR thẻ BHYT điện tử.",
+    "keywords": [
+      "vssid",
+      "bao hiem xa hoi",
+      "app bao hiem xa hoi",
+      "the bhyt dien tu",
+      "mo the bao hiem y te",
+      "dang nhap vssid",
+      "bhxh so",
+      "kham benh bang vssid"
+    ],
+    "steps": [
+      "Bác mở ứng dụng \"VssID\" trên điện thoại (biểu tượng hình vuông nền xanh dương có dòng chữ \"VssID\" màu trắng và logo Bảo hiểm xã hội Việt Nam).",
+      "Nếu đăng nhập bằng tài khoản VssID: Nhập \"Mã số BHXH\" (10 chữ số in trên thẻ BHYT/sổ BHXH) và \"Mật khẩu\" rồi bấm nút \"Đăng nhập\".",
+      "Nếu đăng nhập bằng tài khoản định danh VNeID (đã có mức độ 2): Ngay tại màn hình đăng nhập VssID, bác bấm vào dòng \"Đăng nhập bằng tài khoản định danh điện tử\" -> máy sẽ tự chuyển sang VNeID -> bác nhập số Căn cước và mật khẩu VNeID để xác nhận là tự vào lại VssID ạ.",
+      "Để mở thẻ Bảo hiểm y tế đi khám bệnh (thay cho thẻ giấy): Tại màn hình chính VssID, bác bấm vào mục \"Thẻ BHYT\" (nằm ở phần Quản lý cá nhân).",
+      "Tiếp theo, bác bấm vào nút \"Sử dụng thẻ\" để hiện mã QR (hoặc bấm \"Hình ảnh thẻ\" để xem mặt thẻ giống thẻ giấy) rồi đưa màn hình cho nhân viên y tế quét làm thủ tục khám bệnh ạ."
+    ],
+    "importantNote": "Cảnh báo an toàn: Chỉ tải ứng dụng VssID chính thức của \"Bảo hiểm xã hội Việt Nam\" trên CH Play (Android) hoặc App Store (iPhone). Tuyệt đối KHÔNG bấm link lạ qua Zalo cài ứng dụng \"cập nhật BHXH\" giả mạo. Nếu cần hỗ trợ chính thức, gọi tổng đài BHXH Việt Nam: 1900 9068 (nhánh 4 hỗ trợ VssID, nhánh 8 hỗ trợ cấp lại mật khẩu, cước 1.000đ/phút).",
+    "sourceName": "Cổng Thông tin Điện tử Bảo hiểm Xã hội Việt Nam",
+    "sourceUrl": "https://baohiemxahoi.gov.vn",
+    "verifiedBy": "Ban kiểm duyệt Cháu Ngoan",
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "app-vssid-luong-huu-mat-khau",
+    "category": "dich_vu_cong",
+    "categoryLabel": "Bảo hiểm xã hội & Dịch vụ công",
+    "title": "Cách xem quá trình đóng BHXH, lịch sử khám BHYT, lương hưu và lấy lại mật khẩu VssID",
+    "summary": "Hướng dẫn tra cứu thông tin hưởng BHXH, sổ khám chữa bệnh và khôi phục mật khẩu VssID an toàn.",
+    "keywords": [
+      "xem luong huu",
+      "tra cuu bhxh",
+      "qua trinh dong bhxh",
+      "quen mat khau vssid",
+      "lay lai mat khau vssid",
+      "lich su kham benh vssid",
+      "so kham chua benh",
+      "tong dai bao hiem xa hoi"
+    ],
+    "steps": [
+      "Mở và đăng nhập vào ứng dụng \"VssID\" trên điện thoại.",
+      "Để xem quá trình tham gia BHXH: Tại mục \"Quản lý cá nhân\", bác bấm vào \"Quá trình tham gia\" rồi chọn từng tab \"BHXH\", \"BHTN\", \"BHYT\" ở phía trên để xem tổng thời gian đã đóng.",
+      "Để xem thông tin hưởng lương hưu hoặc trợ cấp: Trong mục \"Quản lý cá nhân\", bác bấm vào \"Thông tin hưởng\" -> chọn \"Hằng tháng\" (lương hưu) hoặc \"Một lần\" để xem chi tiết.",
+      "Để xem lại các lần đã đi khám BHYT trước đây: Bác bấm vào mục \"Sổ khám chữa bệnh\" ngay trên màn hình Quản lý cá nhân.",
+      "Nếu bị quên mật khẩu VssID: Tại màn hình đăng nhập VssID, bác bấm dòng \"Quên mật khẩu\" rồi nhập địa chỉ email đã đăng ký (hoặc gọi tổng đài chính thức của BHXH Việt Nam số 1900 9068, bấm nhánh 8 để được hướng dẫn cấp lại mật khẩu qua số điện thoại đã đăng ký ạ)."
+    ],
+    "importantNote": "Không bao giờ đọc mã OTP hoặc mật khẩu VssID cho người lạ gọi điện tự xưng \"cán bộ bảo hiểm yêu cầu đồng bộ dữ liệu\". Mọi thắc mắc về lương hưu và thẻ BHYT, bác gọi đúng tổng đài 1900 9068 hoặc hỏi trực tiếp cơ quan BHXH quận/huyện nơi cư trú ạ.",
+    "sourceName": "Cổng Thông tin Điện tử Bảo hiểm Xã hội Việt Nam",
+    "sourceUrl": "https://baohiemxahoi.gov.vn",
+    "verifiedBy": "Ban kiểm duyệt Cháu Ngoan",
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "app-vneid-bhyt",
+    "category": "dich_vu_cong",
+    "categoryLabel": "Bảo hiểm xã hội & Dịch vụ công",
+    "title": "Cách dùng ứng dụng VNeID để mở Căn cước điện tử và Thẻ BHYT khi đi khám bệnh",
+    "summary": "Hướng dẫn mở giấy tờ đã tích hợp trên ứng dụng VNeID chính chủ của Bộ Công an.",
+    "keywords": [
+      "vneid",
+      "dung vneid",
+      "mo the bhyt tren vneid",
+      "can cuoc dien tu",
+      "vi giay to vneid",
+      "dinh danh dien tu"
+    ],
+    "steps": [
+      "Bác mở ứng dụng \"VNeID\" (biểu tượng nền đỏ có hình Quốc huy ở giữa) rồi đăng nhập bằng số Căn cước công dân và mật khẩu (hoặc vân tay/khuôn mặt nếu đã cài).",
+      "Nhìn xuống thanh menu phía dưới cùng màn hình, bác bấm vào mục \"Ví giấy tờ\".",
+      "Để mở thẻ Bảo hiểm y tế đã tích hợp: Bác bấm vào mục \"Thẻ BHYT\" (hoặc bấm \"Xuất trình giấy tờ\" -> chọn \"Thẻ BHYT\"), sau đó nhập mã passcode 6 chữ số của bác.",
+      "Màn hình sẽ hiện thông tin thẻ BHYT (bác có thể bấm biểu tượng dấu ba chấm ở góc trên bên phải -> chọn \"Xem ảnh thẻ\") để đưa nhân viên y tế làm thủ tục khám chữa bệnh ạ.",
+      "Tương tự, nếu cần xuất trình Căn cước công dân điện tử, bác bấm vào mục \"Thẻ CCCD / Căn cước\" ngay trong \"Ví giấy tờ\" và nhập mã passcode 6 số."
+    ],
+    "importantNote": "Cảnh báo lừa đảo: Chỉ tải và cập nhật VNeID từ CH Play hoặc App Store. Công an KHÔNG BAO GIỜ gọi điện gửi đường link qua Zalo bắt bác cài file VNeID hay yêu cầu chuyển tiền kích hoạt định danh mức 2 — nếu cần làm mức 2, bác ra trực tiếp Công an xã/phường gần nhà ạ.",
+    "sourceName": "Cổng Thông tin Bộ Công an & Cổng Dịch vụ công Quốc gia",
+    "sourceUrl": "https://bocongan.gov.vn",
+    "verifiedBy": "Ban kiểm duyệt Cháu Ngoan",
+    "verifiedAt": "2026-12-16"
+  },
+  {
+    "id": "bhyt-cccd-kham-benh",
+    "category": "dich_vu_cong",
+    "categoryLabel": "Bảo hiểm xã hội & Dịch vụ công",
+    "title": "Đi khám Bảo hiểm y tế bằng Căn cước công dân gắn chip (không cần mang thẻ BHYT giấy)",
+    "summary": "Cách dùng CCCD gắn chip đi khám BHYT nhanh gọn theo quy định hiện hành của BHXH Việt Nam.",
+    "keywords": [
+      "kham bhyt bang cccd",
+      "can cuoc cong dan kham benh",
+      "quen the bhyt",
+      "mat the bhyt giay",
+      "kiem tra han the bhyt"
+    ],
+    "steps": [
+      "Hiện nay, bác hoàn toàn có thể mang theo thẻ Căn cước công dân (CCCD) gắn chip đi khám chữa bệnh BHYT thay cho thẻ BHYT giấy tại các bệnh viện và trạm y tế trên toàn quốc.",
+      "Khi tới quầy tiếp đón của bệnh viện, bác đưa thẻ CCCD gắn chip cho nhân viên y tế quét mã QR trên góc thẻ để kiểm tra thông tin BHYT.",
+      "Nếu thẻ BHYT của bác đã được đồng bộ dữ liệu hợp lệ, bệnh viện sẽ làm thủ tục khám BHYT ngay cho bác mà không cần xuất trình thẻ giấy.",
+      "Để yên tâm nhất (phòng trường hợp mạng bệnh viện chậm hoặc dữ liệu chưa đồng bộ kịp), bác có thể cài thêm ứng dụng VssID hoặc VNeID có tích hợp thẻ BHYT, hoặc mang theo thẻ giấy lần đầu tiên.",
+      "Nếu muốn kiểm tra xem thẻ BHYT của mình còn hạn đến ngày nào: Bác mở app VssID -> mục \"Thẻ BHYT\" (xem dòng Giá trị sử dụng), hoặc nhờ con cháu tra cứu miễn phí trên trang chính thức baohiemxahoi.gov.vn ạ."
+    ],
+    "importantNote": "Khi đi khám bệnh bằng CCCD gắn chip, nếu nhân viên báo chưa có dữ liệu BHYT tích hợp trên CCCD, bác nhờ người nhà liên hệ cơ quan BHXH địa phương hoặc gọi tổng đài 1900 9068 để cập nhật đồng bộ số CCCD với mã số BHXH nhé.",
+    "sourceName": "Cổng Thông tin Điện tử Bảo hiểm Xã hội Việt Nam",
+    "sourceUrl": "https://baohiemxahoi.gov.vn",
+    "verifiedBy": "Ban kiểm duyệt Cháu Ngoan",
+    "verifiedAt": "2026-12-16"
   }
 ]
